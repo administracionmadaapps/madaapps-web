@@ -101,8 +101,8 @@
      ========================================================= */
   .stage{position:relative;height:100vh;height:100svh;overflow:hidden;
     --gap:4vw;
-    /* altura base: cabe en alto y, con las 3 en fila, también en ancho */
-    --bh:min(64vh, 640px, calc((100vw - 80px - 2 * var(--gap)) / 1.52));
+    /* altura base: cabe en alto y, con las 4 en fila, también en ancho (2.2 = suma de --ar × --k) */
+    --bh:min(64vh, 640px, calc((100vw - 80px - 3 * var(--gap)) / 2.2));
     background:linear-gradient(to bottom,var(--wall) 0,var(--wall) var(--horizon),var(--floor) var(--horizon),#fff 100%);
     display:flex;justify-content:center;align-items:flex-end;gap:var(--gap);padding-bottom:13vh}
   /* Cada botella: --ar = ancho/alto de la imagen; --k = alto/1100 (misma escala para todas) */
@@ -226,7 +226,7 @@
     /* Botellas en fila con desplazamiento lateral y ajuste al centro */
     .stage{--horizon:60%;--gap:14vw;--bh:min(54vh, 460px);padding-bottom:16vh;
       justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-      padding-inline:calc(50vw - var(--bh) * .26);scrollbar-width:none}
+      padding-inline:calc(50vw - var(--bh) * .26) calc(50vw - var(--bh) * .34);scrollbar-width:none}
     .stage::-webkit-scrollbar{display:none}
     .product{scroll-snap-align:center}
     .scroll-hint{display:none}
@@ -280,6 +280,11 @@
     <div class="product soon" style="--ar:544/1090;--k:.991;--sx:45%;--sy:60%" role="img" aria-label="Primrose Bugs: próximamente" data-soon="Primrose Bugs">
       <img class="bottles" src="assets/botella-primrose-bugs.webp" alt="" width="544" height="1090">
       <img class="reflection" src="assets/botella-primrose-bugs-reflejo.webp" alt="" width="544" height="308" loading="lazy">
+      <span class="stamp" data-i18n="soon">PRÓXIMAMENTE</span>
+    </div>
+    <div class="product soon" style="--ar:750/1100;--k:1;--sx:50%;--sy:63%" role="img" aria-label="Snoozzy: próximamente" data-soon="Snoozzy">
+      <img class="bottles" src="assets/botella-snoozzy.webp" alt="" width="750" height="1100">
+      <img class="reflection" src="assets/botella-snoozzy-reflejo.webp" alt="" width="750" height="308" loading="lazy">
       <span class="stamp" data-i18n="soon">PRÓXIMAMENTE</span>
     </div>
     <span class="scroll-hint" id="scrollHint" aria-hidden="true">↓</span>
