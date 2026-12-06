@@ -1,6 +1,6 @@
-// Genera las páginas legales de Primrose AI a partir de los textos de la app.
+// Genera las páginas legales de las apps (Primrose AI y Snoozzy) a partir de los textos de cada app.
 //
-//   node _herramientas/generar-legales-primrose.mjs
+//   node _herramientas/generar-legales.mjs
 //
 // Existe por un motivo concreto: **los textos legales tienen que decir lo mismo
 // en la app y en la web**. La aplicación los lleva empaquetados en res/raw y
@@ -9,14 +9,15 @@
 // un texto legal eso es decir dos cosas distintas sobre los datos de alguien.
 //
 // Hay que volver a ejecutarlo cada vez que cambie un fichero legal de res/raw,
-// legal_owner, legal_contact, legal_nif o legal_address en strings.xml, o un
-// texto de _herramientas/contenido/.
+// legal_owner, legal_contact, legal_nif o legal_address en strings.xml, un
+// texto de _herramientas/contenido/ o `src/legal.ts` de Snoozzy (carpeta GetUp).
 //
 // Las carpetas que empiezan por "_" no se publican en GitHub Pages (por eso la
 // web no lleva .nojekyll).
 //
-// ponytail: un solo script para una sola app. Cuando llegue la segunda, sacar
-// PAGINAS y las rutas de la app a una configuración por app.
+// Cada app es una entrada de APPS (carpeta de salida, nombre y páginas). Las de
+// Primrose AI salen de res/raw de MyGarden; las de Snoozzy, de `src/legal.ts` de
+// GetUp, que es de donde las lee la propia aplicación.
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -26,7 +27,6 @@ import { fileURLToPath } from 'node:url';
 const HERRAMIENTAS = dirname(fileURLToPath(import.meta.url));
 const WEB = join(HERRAMIENTAS, '..');
 const CONTENIDO = join(HERRAMIENTAS, 'contenido');
-const DESTINO = join(WEB, 'primrose-ai');
 const FECHAS = join(HERRAMIENTAS, 'fechas-legales.json');
 
 // Dónde se publica. Solo para el canonical y las metas de compartir: los enlaces
@@ -38,8 +38,16 @@ const SITIO = 'https://madaapps.es/';
 const RES = join(WEB, '..', '..', 'MyGardenAI', 'MyGarden', 'app', 'src', 'main', 'res');
 const RAW = join(RES, 'raw');
 
+// Los textos legales de Snoozzy viven en TypeScript, en la app (la carpeta se llama GetUp: es su nombre
+// antiguo). Se leen de ahí, sin copiarlos, por el mismo motivo que los de Primrose AI.
+const SNOOZZY_TS = join(WEB, '..', '..', 'GetUp', 'src', 'legal.ts');
+
+// Imagen que se ve al compartir un enlace de la web (WhatsApp, Slack…). Las apps que no
+// tienen una propia no la llevan: mejor sin imagen que con la de otra app.
+const OG_WEB = { imagen: 'assets/primrose-logo.jpg', ancho: 1024, alto: 926, alt: 'Primrose AI' };
+
 /**
- * Las páginas, en el orden en que salen en la web. `fuentes` se concatenan en
+ * Las apps y sus páginas, en el orden en que salen en la web. `fuentes` se concatenan en
  * el orden dado. `indice` añade "En esta página" arriba: las páginas largas lo
  * piden; la de borrar datos no, porque lo que importa está ya a la vista.
  *
@@ -48,47 +56,76 @@ const RAW = join(RES, 'raw');
  * su título: si el texto de la app lo cambia, esto falla en vez de dejar de
  * destacarlo sin que nadie lo note. `asunto` es el asunto que llevan los enlaces
  * de correo dentro de esos recuadros.
+ *
+ * `fuentes` puede ser un fichero (`fichero`) o un texto de `src/legal.ts` de Snoozzy (`ts`).
  */
-const PAGINAS = [
+const APPS = [
   {
-    salida: 'privacidad.html',
-    titulo: 'Protección de datos',
-    entradilla: 'Qué datos registra Primrose AI, dónde se guardan y qué puedes hacer con ellos.',
-    fuentes: [{ fichero: join(RAW, 'legal_datos.txt') }],
-    indice: true,
-  },
-  {
-    salida: 'terminos.html',
-    titulo: 'Condiciones de uso',
-    entradilla: 'Las condiciones que acepta quien usa la aplicación.',
-    fuentes: [{ fichero: join(RAW, 'legal_terminos.txt') }],
-    indice: true,
-  },
-  {
-    salida: 'ia.html',
-    titulo: 'Uso de inteligencia artificial',
-    entradilla: 'Qué se envía al modelo, con qué límites, y hasta dónde llega lo que responde.',
-    // Dos ficheros en una página: en la app son dos apartados plegables del
-    // mismo bloque, y separarlos aquí obligaría a leer medio asunto. Cada
-    // fichero abre con su título (h2) y sus apartados cuelgan de él (h3).
-    fuentes: [
-      { fichero: join(RAW, 'legal_ia.txt'), titulo: 'Cómo se tratan tus imágenes' },
-      { fichero: join(RAW, 'legal_ia_limites.txt'), titulo: 'Límites de la información' },
+    slug: 'primrose-ai',
+    nombre: 'Primrose AI',
+    og: OG_WEB,
+    paginas: [
+      {
+        salida: 'privacidad.html',
+        titulo: 'Protección de datos',
+        entradilla: 'Qué datos registra Primrose AI, dónde se guardan y qué puedes hacer con ellos.',
+        fuentes: [{ fichero: join(RAW, 'legal_datos.txt') }],
+        indice: true,
+      },
+      {
+        salida: 'terminos.html',
+        titulo: 'Condiciones de uso',
+        entradilla: 'Las condiciones que acepta quien usa la aplicación.',
+        fuentes: [{ fichero: join(RAW, 'legal_terminos.txt') }],
+        indice: true,
+      },
+      {
+        salida: 'ia.html',
+        titulo: 'Uso de inteligencia artificial',
+        entradilla: 'Qué se envía al modelo, con qué límites, y hasta dónde llega lo que responde.',
+        // Dos ficheros en una página: en la app son dos apartados plegables del
+        // mismo bloque, y separarlos aquí obligaría a leer medio asunto. Cada
+        // fichero abre con su título (h2) y sus apartados cuelgan de él (h3).
+        fuentes: [
+          { fichero: join(RAW, 'legal_ia.txt'), titulo: 'Cómo se tratan tus imágenes' },
+          { fichero: join(RAW, 'legal_ia_limites.txt'), titulo: 'Límites de la información' },
+        ],
+        indice: true,
+        // Lo único de la web que puede hacerle daño a alguien si se lee por encima:
+        // la toxicidad y que la app no dice qué se puede comer ni tomar.
+        destacar: ['Toxicidad', 'Consumo y usos medicinales'],
+      },
+      {
+        salida: 'borrar-datos.html',
+        titulo: 'Eliminar tus datos',
+        entradilla: 'Cómo eliminar tu cuenta y todo lo que tenga asociado, con la aplicación instalada o sin ella.',
+        fuentes: [{ fichero: join(CONTENIDO, 'primrose-borrar-datos.txt') }],
+        // Las dos vías para pedir el borrado, que es a lo que se viene a esta
+        // página, y lo que hay que hacer antes para no seguir pagando.
+        destacar: ['Antes de borrar: cancela la suscripción', 'Desde la aplicación', 'Si ya la has desinstalado'],
+        asunto: 'Eliminar mi cuenta',
+      },
     ],
-    indice: true,
-    // Lo único de la web que puede hacerle daño a alguien si se lee por encima:
-    // la toxicidad y que la app no dice qué se puede comer ni tomar.
-    destacar: ['Toxicidad', 'Consumo y usos medicinales'],
   },
   {
-    salida: 'borrar-datos.html',
-    titulo: 'Eliminar tus datos',
-    entradilla: 'Cómo eliminar tu cuenta y todo lo que tenga asociado, con la aplicación instalada o sin ella.',
-    fuentes: [{ fichero: join(CONTENIDO, 'primrose-borrar-datos.txt') }],
-    // Las dos vías para pedir el borrado, que es a lo que se viene a esta
-    // página, y lo que hay que hacer antes para no seguir pagando.
-    destacar: ['Antes de borrar: cancela la suscripción', 'Desde la aplicación', 'Si ya la has desinstalado'],
-    asunto: 'Eliminar mi cuenta',
+    slug: 'snoozzy',
+    nombre: 'Snoozzy',
+    paginas: [
+      {
+        salida: 'privacidad.html',
+        titulo: 'Protección de datos',
+        entradilla: 'Qué datos maneja Snoozzy, dónde se guardan y qué puedes hacer con ellos.',
+        fuentes: [{ ts: 'PRIVACIDAD' }],
+        indice: true,
+      },
+      {
+        salida: 'terminos.html',
+        titulo: 'Condiciones de uso',
+        entradilla: 'Las condiciones que acepta quien usa la aplicación y contrata la suscripción.',
+        fuentes: [{ ts: 'TERMINOS' }],
+        indice: true,
+      },
+    ],
   },
 ];
 
@@ -278,10 +315,20 @@ function fechaDe(salida, html, fechas) {
  * El canonical y las metas de compartir llevan el dominio entero: quien lee esas
  * metas (WhatsApp, Telegram, Slack…) no resuelve rutas relativas.
  */
-function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, esDeApp }) {
-  const otras = PAGINAS.filter((p) => `primrose-ai/${p.salida}` !== ruta)
+function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, app }) {
+  const esDeApp = Boolean(app);
+  const otras = (app?.paginas ?? [])
+    .filter((p) => `${app.slug}/${p.salida}` !== ruta)
     .map((p) => `        <li><a href="${p.salida}">${escapar(p.titulo)}</a></li>`)
     .join('\n');
+  // Las páginas de una app llevan la imagen de esa app (si la tiene); las de la web, la de la web.
+  const og = esDeApp ? app.og : OG_WEB;
+  const metaImagen = og
+    ? `\n<meta property="og:image" content="${SITIO}${og.imagen}">
+<meta property="og:image:width" content="${og.ancho}">
+<meta property="og:image:height" content="${og.alto}">
+<meta property="og:image:alt" content="${escapar(og.alt ?? app.nombre)}">`
+    : '';
   const descripcion = escapar(entradilla);
   const nombre = `${escapar(titulo)} · ${marca}`;
   return `<!doctype html>
@@ -289,7 +336,7 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, es
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Generado por _herramientas/generar-legales-primrose.mjs. No editar a mano. -->
+<!-- Generado por _herramientas/generar-legales.mjs. No editar a mano. -->
 <title>${nombre}</title>
 <meta name="description" content="${descripcion}">
 <link rel="canonical" href="${SITIO}${ruta}">
@@ -301,11 +348,7 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, es
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="${nombre}">
 <meta property="og:description" content="${descripcion}">
-<meta property="og:url" content="${SITIO}${ruta}">
-<meta property="og:image" content="${SITIO}assets/primrose-logo.jpg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="926">
-<meta property="og:image:alt" content="Primrose AI">
+<meta property="og:url" content="${SITIO}${ruta}">${metaImagen}
 <link rel="preload" as="font" type="font/woff2" href="${raiz}assets/fonts/InstrumentSans-Variable-latin.woff2" crossorigin>
 <link rel="stylesheet" href="${raiz}assets/legal.css">
 </head>
@@ -322,9 +365,9 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, es
 <div class="pagina">${
     esDeApp
       ? `
-  <a class="volver" href="${raiz}index.html#app/primrose-ai" aria-label="Volver a Primrose AI">
+  <a class="volver" href="${raiz}index.html#app/${app.slug}" aria-label="Volver a ${escapar(app.nombre)}">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M46 24H3M19 8 3 24l16 16"/></svg>
-    <span>Primrose AI</span>
+    <span>${escapar(app.nombre)}</span>
   </a>`
       : ''
   }
@@ -338,8 +381,8 @@ ${cuerpo}
   <footer class="pie">${
     esDeApp
       ? `
-    <nav aria-label="Otros documentos de Primrose AI">
-      <p class="pie-titulo">Más sobre Primrose AI</p>
+    <nav aria-label="Otros documentos de ${escapar(app.nombre)}">
+      <p class="pie-titulo">Más sobre ${escapar(app.nombre)}</p>
       <ul>
 ${otras}
       </ul>
@@ -369,9 +412,39 @@ ${otras}
 `;
 }
 
+/**
+ * Un texto de `src/legal.ts` de Snoozzy: la plantilla entre comillas inversas de
+ * `const <clave> = \`…\`;`. Se lee con una expresión regular y no importando el
+ * módulo, porque es TypeScript. Si alguien le pusiera una interpolación o una
+ * barra invertida al texto, aquí saldría distinto que en la app: mejor no generar.
+ */
+function textoDeTs(clave) {
+  const ts = readFileSync(SNOOZZY_TS, 'utf8');
+  const encontrado = ts.match(new RegExp(`const ${clave} = \`([\\s\\S]*?)\`;`));
+  if (!encontrado) throw new Error(`Falta ${clave} en ${SNOOZZY_TS}`);
+  if (/\\|\$\{/.test(encontrado[1])) throw new Error(`${clave} en legal.ts lleva \\ o \${…}: el script no lo entiende`);
+  return encontrado[1];
+}
+
+/**
+ * El titular de Snoozzy está escrito en `legal.ts`, aparte de en strings.xml. Si
+ * dejaran de coincidir, la web diría una cosa y la app otra: se corta aquí.
+ */
+function comprobarTitularDeSnoozzy() {
+  const ts = readFileSync(SNOOZZY_TS, 'utf8');
+  const titular = ts.match(/const TITULAR = \{([\s\S]*?)\};/);
+  if (!titular) throw new Error(`Falta TITULAR en ${SNOOZZY_TS}`);
+  for (const [clave, valor] of Object.entries({ responsable, nif, domicilio, contacto })) {
+    const dato = titular[1].match(new RegExp(`${clave}: '([^']*)'`));
+    if (!dato || dato[1] !== valor) {
+      throw new Error(`TITULAR.${clave} de Snoozzy (${dato?.[1]}) no coincide con strings.xml de Primrose AI (${valor})`);
+    }
+  }
+}
+
 function itemsDe(fuentes) {
-  return fuentes.flatMap(({ fichero, titulo }) => {
-    const texto = readFileSync(fichero, 'utf8')
+  return fuentes.flatMap(({ fichero, ts, titulo }) => {
+    const texto = (ts ? textoDeTs(ts) : readFileSync(fichero, 'utf8'))
       .replaceAll('{responsable}', responsable)
       .replaceAll('{contacto}', contacto)
       .replaceAll('{nif}', nif)
@@ -379,7 +452,7 @@ function itemsDe(fuentes) {
     // Un marcador nuevo en los textos que no se sustituya aquí saldría tal cual
     // en la página legal; mejor que la web no se genere.
     const suelto = texto.match(/\{[a-z]+\}/);
-    if (suelto) throw new Error(`${fichero}: ${suelto[0]} sin sustituir`);
+    if (suelto) throw new Error(`${fichero ?? ts}: ${suelto[0]} sin sustituir`);
     // Un fichero con título propio es un grupo (h2) y sus apartados cuelgan de
     // él (h3); sin título, los apartados son el primer nivel de la página.
     const nivel = titulo ? 3 : 2;
@@ -391,18 +464,30 @@ function itemsDe(fuentes) {
 }
 
 const fechas = existsSync(FECHAS) ? JSON.parse(readFileSync(FECHAS, 'utf8')) : {};
-mkdirSync(DESTINO, { recursive: true });
 
-for (const p of PAGINAS) {
-  const { html, titulos } = apartados(itemsDe(p.fuentes), p);
-  const cuerpo = (p.indice ? indicePagina(titulos) + '\n' : '') + html;
-  const actualizado = fechaDe(p.salida, cuerpo, fechas);
-  const ruta = `primrose-ai/${p.salida}`;
-  writeFileSync(
-    join(DESTINO, p.salida),
-    pagina({ ...p, ruta, raiz: '../', marca: 'Primrose AI · Mada Apps', cuerpo, actualizado, esDeApp: true })
-  );
-  console.log('✓', ruta);
+// Antes la clave era solo el nombre del fichero (había una app). Ahora es la ruta, porque Snoozzy
+// también tiene privacidad.html; las fechas ya guardadas de Primrose AI pasan a su clave nueva.
+for (const { salida } of APPS[0].paginas) {
+  if (fechas[salida] && !fechas[`primrose-ai/${salida}`]) {
+    fechas[`primrose-ai/${salida}`] = fechas[salida];
+    delete fechas[salida];
+  }
+}
+
+for (const app of APPS) {
+  if (app.slug === 'snoozzy') comprobarTitularDeSnoozzy();
+  mkdirSync(join(WEB, app.slug), { recursive: true });
+  for (const p of app.paginas) {
+    const { html, titulos } = apartados(itemsDe(p.fuentes), p);
+    const cuerpo = (p.indice ? indicePagina(titulos) + '\n' : '') + html;
+    const ruta = `${app.slug}/${p.salida}`;
+    const actualizado = fechaDe(ruta, cuerpo, fechas);
+    writeFileSync(
+      join(WEB, ruta),
+      pagina({ ...p, ruta, raiz: '../', marca: `${app.nombre} · Mada Apps`, cuerpo, actualizado, app })
+    );
+    console.log('✓', ruta);
+  }
 }
 
 // El aviso legal es de la web entera y no de una app. Sale de aquí para que el
@@ -418,7 +503,6 @@ writeFileSync(
     entradilla: 'Quién hay detrás de esta web y qué datos recoge.',
     cuerpo: aviso,
     actualizado: fechaDe('aviso-legal.html', aviso, fechas),
-    esDeApp: false,
   })
 );
 console.log('✓ aviso-legal.html');

@@ -141,6 +141,14 @@
   .app-primrose{--pl:40px;--pr:40px;position:relative;overflow-x:clip;padding:120px var(--pr) 160px var(--pl);
     background:linear-gradient(to bottom,#fff 0,#fff 60px,#dfe9e1 240px,#4f7a5f 520px,#1d4a31 760px,var(--green-deep) 1000px,var(--green-deep) 100%)}
 
+  /* Snoozzy: de blanco (continúa el suelo) a azul marino. Sin capturas todavía, así que el degradado es corto:
+     el azul llega pronto para que los documentos, en blanco, se lean desde la primera fila. */
+  .app-snoozzy{--pl:40px;--pr:40px;--blue-ink:#122251;--blue-deep:#0F1E4A;position:relative;overflow-x:clip;
+    min-height:100vh;min-height:100svh;padding:120px var(--pr) 160px var(--pl);
+    background:linear-gradient(to bottom,#fff 0,#fff 50px,#cbd6ee 150px,#4f6bb3 270px,#27408a 400px,var(--blue-deep) 600px,var(--blue-deep) 100%)}
+  .app-snoozzy h2{color:var(--blue-ink);margin-bottom:72px}
+  .app-snoozzy .docs{grid-column:1 / span 2}
+
   /* ---- Galería: mosaico de 3 columnas en pantallas grandes; la 7ª captura queda
           en la 1ª columna y los documentos legales ocupan las otras dos ---- */
   .gallery{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3, 1fr);gap:72px 48px}
@@ -204,7 +212,7 @@
      Responsive
      ========================================================= */
   @media (max-width:1240px){   /* hueco a la izquierda para la flecha "volver arriba" */
-    .app-primrose{--pl:calc(40px + 1.4 * clamp(38px,6vw,72px) + 24px)}
+    .app-primrose,.app-snoozzy{--pl:calc(40px + 1.4 * clamp(38px,6vw,72px) + 24px)}
   }
   /* Móvil y tablet: capturas en carrusel horizontal (deslizar), documentos debajo */
   @media (max-width:900px){
@@ -230,7 +238,7 @@
     .stage::-webkit-scrollbar{display:none}
     .product{scroll-snap-align:center}
     .scroll-hint{display:none}
-    .app-primrose{--pl:76px;--pr:16px;padding-top:96px;padding-bottom:120px}
+    .app-primrose,.app-snoozzy{--pl:76px;--pr:16px;padding-top:96px;padding-bottom:120px}
     .shot{flex-basis:min(70vw, 300px)}
     .docs{margin-top:56px}
     .docs a{padding:18px 0}
@@ -282,11 +290,10 @@
       <img class="reflection" src="assets/botella-primrose-bugs-reflejo.webp" alt="" width="544" height="308" loading="lazy">
       <span class="stamp" data-i18n="soon">PRÓXIMAMENTE</span>
     </div>
-    <div class="product soon" style="--ar:750/1100;--k:1;--sx:50%;--sy:63%" role="img" aria-label="Snoozzy: próximamente" data-soon="Snoozzy">
-      <img class="bottles" src="assets/botella-snoozzy.webp" alt="" width="750" height="1100">
-      <img class="reflection" src="assets/botella-snoozzy-reflejo.webp" alt="" width="750" height="308" loading="lazy">
-      <span class="stamp" data-i18n="soon">PRÓXIMAMENTE</span>
-    </div>
+    <button class="product" data-app="snoozzy" style="--ar:750/1100;--k:1" aria-label="Ver Snoozzy" data-i18n-aria="view_snoozzy">
+      <img class="bottles" src="assets/botella-snoozzy.webp" alt="Botella de Snoozzy con un gato dormido" data-i18n-alt="snoozzy_alt" width="750" height="1100">
+      <img class="reflection" src="assets/botella-snoozzy-reflejo.webp" alt="" width="750" height="308">
+    </button>
     <span class="scroll-hint" id="scrollHint" aria-hidden="true">↓</span>
   </section>
 
@@ -331,6 +338,25 @@
           <li><a href="primrose-ai/terminos.html" hreflang="es"><strong data-i18n="d2t">Condiciones de uso</strong><span data-i18n="d2d">Las condiciones para utilizar la aplicación</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
           <li><a href="primrose-ai/ia.html" hreflang="es"><strong data-i18n="d3t">Uso de inteligencia artificial</strong><span data-i18n="d3d">Qué información se envía al modelo de IA y cuáles son los límites de sus respuestas</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
           <li><a href="primrose-ai/borrar-datos.html" hreflang="es"><strong data-i18n="d4t">Eliminar tus datos</strong><span data-i18n="d4d">Cómo borrar tu cuenta, con la aplicación o sin ella</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+        </ul>
+        <p class="docs-note" data-i18n="docs_note"></p>
+      </nav>
+      </div>
+      <div class="top-rail">
+        <button class="arrow arrow-up" type="button" data-to-top aria-label="Volver arriba" data-i18n-aria="back_top">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 46V3M8 19 24 3l16 16"/></svg>
+        </button>
+      </div>
+    </article>
+
+    <!-- Snoozzy: de momento solo los documentos legales (sin capturas). Los textos salen de _herramientas/generar-legales.mjs -->
+    <article class="app-detail app-snoozzy" data-app="snoozzy" id="app-snoozzy">
+      <h2>Snoozzy</h2>
+      <div class="gallery">
+      <nav class="docs" aria-label="Información legal de Snoozzy" data-i18n-aria="docs_label_snoozzy">
+        <ul>
+          <li><a href="snoozzy/privacidad.html" hreflang="es"><strong data-i18n="d1t">Protección de datos</strong><span data-i18n="d1d">Qué datos se recogen, dónde se guardan y qué derechos tienes</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+          <li><a href="snoozzy/terminos.html" hreflang="es"><strong data-i18n="d2t">Condiciones de uso</strong><span data-i18n="d2d">Las condiciones para utilizar la aplicación</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
         </ul>
         <p class="docs-note" data-i18n="docs_note"></p>
       </nav>

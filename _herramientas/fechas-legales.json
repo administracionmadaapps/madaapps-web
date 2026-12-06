@@ -1,22 +1,30 @@
 {
-  "privacidad.html": {
-    "huella": "cc8fa0c0a1bd2c16f56f9c4455ee24a48e9f1b2c670f0c87dc4503ad460ab484",
-    "fecha": "2026-11-01"
-  },
-  "terminos.html": {
-    "huella": "45c56a2f1b9e303855fc93162dd296939f34c76281f247edd055cb319cc101ef",
-    "fecha": "2026-11-03"
-  },
-  "ia.html": {
-    "huella": "f5214acb696aed123ccd259f7d348114c992336831a8b146b326114eba4fa7a5",
-    "fecha": "2026-10-18"
-  },
-  "borrar-datos.html": {
-    "huella": "d02597cbf9d21617108a3e5d045897222a95fc9ca573d5603221b20e9406bb45",
-    "fecha": "2026-10-25"
-  },
   "aviso-legal.html": {
     "huella": "6a2525597e173e74ce2fce6d73331cb129a157012001881b5b744ad34f94c2a9",
     "fecha": "2026-11-01"
+  },
+  "primrose-ai/privacidad.html": {
+    "huella": "cc8fa0c0a1bd2c16f56f9c4455ee24a48e9f1b2c670f0c87dc4503ad460ab484",
+    "fecha": "2026-11-01"
+  },
+  "primrose-ai/terminos.html": {
+    "huella": "45c56a2f1b9e303855fc93162dd296939f34c76281f247edd055cb319cc101ef",
+    "fecha": "2026-11-03"
+  },
+  "primrose-ai/ia.html": {
+    "huella": "f5214acb696aed123ccd259f7d348114c992336831a8b146b326114eba4fa7a5",
+    "fecha": "2026-10-18"
+  },
+  "primrose-ai/borrar-datos.html": {
+    "huella": "d02597cbf9d21617108a3e5d045897222a95fc9ca573d5603221b20e9406bb45",
+    "fecha": "2026-10-25"
+  },
+  "snoozzy/privacidad.html": {
+    "huella": "3e44cd3fcc620f05ddc45f3c3ac1429198759db42a7b5ead4708ffe1a29c02e5",
+    "fecha": "2026-12-06"
+  },
+  "snoozzy/terminos.html": {
+    "huella": "f364218bd1f4759de168f305b17a8fcb46c151bccfa240a55bf8dfb192e133d4",
+    "fecha": "2026-12-06"
   }
 }
