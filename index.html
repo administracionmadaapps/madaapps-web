@@ -355,10 +355,9 @@
       <div class="gallery">
       <nav class="docs" aria-label="Información legal de Snoozzy" data-i18n-aria="docs_label_snoozzy">
         <ul>
-          <li><a href="snoozzy/privacidad.html" hreflang="es"><strong data-i18n="d1t">Protección de datos</strong><span data-i18n="d1d">Qué datos se recogen, dónde se guardan y qué derechos tienes</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
-          <li><a href="snoozzy/terminos.html" hreflang="es"><strong data-i18n="d2t">Condiciones de uso</strong><span data-i18n="d2d">Las condiciones para utilizar la aplicación</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+          <li><a href="snoozzy/privacidad.html" hreflang="es" data-legal="privacidad"><strong data-i18n="sd1t">Protección de datos</strong><span data-i18n="sd1d">Qué datos se recogen, dónde se guardan y qué derechos tienes</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+          <li><a href="snoozzy/terminos.html" hreflang="es" data-legal="terminos"><strong data-i18n="sd2t">Condiciones de uso</strong><span data-i18n="sd2d">Las condiciones para utilizar la aplicación</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
         </ul>
-        <p class="docs-note" data-i18n="docs_note"></p>
       </nav>
       </div>
       <div class="top-rail">
@@ -462,21 +461,41 @@
   /* ---------- Idioma ---------- */
   const LANGS = window.I18N;
   const select = document.getElementById('lang');
-  Object.keys(LANGS).forEach(code => select.add(new Option(LANGS[code].name, code)));
+  window.I18N_ORDER.forEach(code => select.add(new Option(LANGS[code].name, code)));
+
+  /* Los códigos de antes (es, en, de…) que pudiera haber guardados, y las etiquetas del navegador (es-MX, nb, sr-Latn-RS…)
+     al idioma de la lista, con las mismas reglas que la app. Devuelve null si ninguno encaja. */
+  const ANTIGUOS = {es:'es-ES', en:'en-US', de:'de-DE', da:'da-DK', fr:'fr-FR', el:'el-GR', it:'it-IT', pl:'pl-PL', pt:'pt-PT', sv:'sv-SE'};
+  function idiomaDe(etiqueta){
+    const exacto = Object.keys(LANGS).find(k => k.toLowerCase() === String(etiqueta).toLowerCase());
+    if(exacto) return exacto;
+    const partes = String(etiqueta).split(/[-_]/);
+    const lengua = partes[0].toLowerCase();
+    const region = (partes.slice(1).find(p => /^([A-Za-z]{2}|\d{3})$/.test(p)) || '').toUpperCase();
+    if(ANTIGUOS[lengua] && partes.length === 1) return ANTIGUOS[lengua];
+    if(LANGS[lengua + '-' + region]) return lengua + '-' + region;
+    if(lengua === 'es') return region === 'ES' ? 'es-ES' : 'es-419';
+    if(lengua === 'pt') return region === 'BR' ? 'pt-BR' : 'pt-PT';
+    if(lengua === 'fr') return region === 'CA' ? 'fr-CA' : 'fr-FR';
+    if(lengua === 'en') return !region || region === 'US' || region === 'CA' ? 'en-US' : 'en-GB';
+    if(lengua === 'nb' || lengua === 'nn') return 'no-NO';
+    return Object.keys(LANGS).find(k => k.split('-')[0] === lengua) || null;
+  }
 
   function pickLang(){
     const fromUrl = new URLSearchParams(location.search).get('lang');
-    if(fromUrl && LANGS[fromUrl]) return fromUrl;
-    try { const saved = localStorage.getItem('lang'); if(saved && LANGS[saved]) return saved; } catch(e){}
+    if(fromUrl && idiomaDe(fromUrl)) return idiomaDe(fromUrl);
+    try { const saved = localStorage.getItem('lang'); if(saved && idiomaDe(saved)) return idiomaDe(saved); } catch(e){}
     for(const l of (navigator.languages || [navigator.language || 'es'])){
-      const code = String(l).slice(0, 2).toLowerCase();
-      if(LANGS[code]) return code;
+      const code = idiomaDe(l);
+      if(code) return code;
     }
-    return 'es';
+    return 'es-ES';
   }
 
   function applyLang(code){
-    const t = LANGS[code];
+    /* Lo que falte en un idioma sale en inglés, como en la app (así Primrose AI, que solo está en diez, sale en inglés en los demás) */
+    const t = Object.assign({}, LANGS['en-US'], LANGS[code]);
     document.documentElement.lang = code;
     document.querySelector('meta[name="description"]').content = t.meta_desc;
     document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
@@ -492,7 +511,12 @@
       img.src = `${dir}${n}-720.webp`;
       img.alt = t.shot_alt.replace('{n}', i + 1);
     });
-    document.querySelector('.lang-code').textContent = code.toUpperCase();
+    /* Documentos de Snoozzy: la versión de cada idioma; en castellano si el idioma no tiene (el español, por ahora) */
+    document.querySelectorAll('a[data-legal]').forEach(a => {
+      a.href = 'snoozzy/' + (t.legal ? t.legal + '/' : '') + a.dataset.legal + '.html';
+      a.hreflang = t.legal ? code : 'es';
+    });
+    document.querySelector('.lang-code').textContent = t.short;
     select.value = code;
   }
 

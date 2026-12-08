@@ -1,0 +1,261 @@
+{
+  "es-ES": {
+    "actualizado": "Última actualización",
+    "responsable": "Responsable",
+    "mas": "Más sobre {app}",
+    "volver": "Volver a {app}",
+    "otros": "Otros documentos de {app}"
+  },
+  "en-US": {
+    "actualizado": "Last updated",
+    "responsable": "Controller",
+    "mas": "More about {app}",
+    "volver": "Back to {app}",
+    "otros": "Other {app} documents"
+  },
+  "en-GB": {
+    "actualizado": "Last updated",
+    "responsable": "Controller",
+    "mas": "More about {app}",
+    "volver": "Back to {app}",
+    "otros": "Other {app} documents"
+  },
+  "pt-PT": {
+    "actualizado": "Última atualização",
+    "responsable": "Responsável",
+    "mas": "Mais sobre {app}",
+    "volver": "Voltar a {app}",
+    "otros": "Outros documentos de {app}"
+  },
+  "pt-BR": {
+    "actualizado": "Última atualização",
+    "responsable": "Responsável",
+    "mas": "Mais sobre {app}",
+    "volver": "Voltar para {app}",
+    "otros": "Outros documentos de {app}"
+  },
+  "fr-FR": {
+    "actualizado": "Dernière mise à jour",
+    "responsable": "Responsable",
+    "mas": "En savoir plus sur {app}",
+    "volver": "Retour à {app}",
+    "otros": "Autres documents de {app}"
+  },
+  "fr-CA": {
+    "actualizado": "Dernière mise à jour",
+    "responsable": "Responsable",
+    "mas": "En savoir plus sur {app}",
+    "volver": "Retour à {app}",
+    "otros": "Autres documents de {app}"
+  },
+  "de-DE": {
+    "actualizado": "Zuletzt aktualisiert",
+    "responsable": "Verantwortlicher",
+    "mas": "Mehr zu {app}",
+    "volver": "Zurück zu {app}",
+    "otros": "Weitere Dokumente zu {app}"
+  },
+  "it-IT": {
+    "actualizado": "Ultimo aggiornamento",
+    "responsable": "Titolare",
+    "mas": "Altro su {app}",
+    "volver": "Torna a {app}",
+    "otros": "Altri documenti di {app}"
+  },
+  "nl-NL": {
+    "actualizado": "Laatst bijgewerkt",
+    "responsable": "Verantwoordelijke",
+    "mas": "Meer over {app}",
+    "volver": "Terug naar {app}",
+    "otros": "Andere documenten van {app}"
+  },
+  "ca": {
+    "actualizado": "Darrera actualització",
+    "responsable": "Responsable",
+    "mas": "Més sobre {app}",
+    "volver": "Torna a {app}",
+    "otros": "Altres documents de {app}"
+  },
+  "eu-ES": {
+    "actualizado": "Azken eguneratzea",
+    "responsable": "Arduraduna",
+    "mas": "{app}-i buruz gehiago",
+    "volver": "Itzuli {app}-ra",
+    "otros": "{app}-ren beste dokumentuak"
+  },
+  "gl-ES": {
+    "actualizado": "Última actualización",
+    "responsable": "Responsable",
+    "mas": "Máis sobre {app}",
+    "volver": "Volver a {app}",
+    "otros": "Outros documentos de {app}"
+  },
+  "da-DK": {
+    "actualizado": "Sidst opdateret",
+    "responsable": "Dataansvarlig",
+    "mas": "Mere om {app}",
+    "volver": "Tilbage til {app}",
+    "otros": "Andre dokumenter om {app}"
+  },
+  "sv-SE": {
+    "actualizado": "Senast uppdaterad",
+    "responsable": "Personuppgiftsansvarig",
+    "mas": "Mer om {app}",
+    "volver": "Tillbaka till {app}",
+    "otros": "Andra dokument om {app}"
+  },
+  "no-NO": {
+    "actualizado": "Sist oppdatert",
+    "responsable": "Behandlingsansvarlig",
+    "mas": "Mer om {app}",
+    "volver": "Tilbake til {app}",
+    "otros": "Andre dokumenter om {app}"
+  },
+  "fi-FI": {
+    "actualizado": "Päivitetty viimeksi",
+    "responsable": "Rekisterinpitäjä",
+    "mas": "Lisää tietoa: {app}",
+    "volver": "Takaisin: {app}",
+    "otros": "{app}: muut asiakirjat"
+  },
+  "is-IS": {
+    "actualizado": "Síðast uppfært",
+    "responsable": "Ábyrgðaraðili",
+    "mas": "Meira um {app}",
+    "volver": "Til baka í {app}",
+    "otros": "Önnur skjöl um {app}"
+  },
+  "et": {
+    "actualizado": "Viimati uuendatud",
+    "responsable": "Vastutav töötleja",
+    "mas": "Veel {app} kohta",
+    "volver": "Tagasi: {app}",
+    "otros": "{app} muud dokumendid"
+  },
+  "lv": {
+    "actualizado": "Pēdējo reizi atjaunināts",
+    "responsable": "Pārzinis",
+    "mas": "Vairāk par {app}",
+    "volver": "Atpakaļ uz {app}",
+    "otros": "Citi {app} dokumenti"
+  },
+  "lt": {
+    "actualizado": "Paskutinį kartą atnaujinta",
+    "responsable": "Duomenų valdytojas",
+    "mas": "Daugiau apie {app}",
+    "volver": "Atgal į {app}",
+    "otros": "Kiti {app} dokumentai"
+  },
+  "pl-PL": {
+    "actualizado": "Ostatnia aktualizacja",
+    "responsable": "Administrator",
+    "mas": "Więcej o {app}",
+    "volver": "Wróć do {app}",
+    "otros": "Inne dokumenty {app}"
+  },
+  "cs-CZ": {
+    "actualizado": "Poslední aktualizace",
+    "responsable": "Správce",
+    "mas": "Více o {app}",
+    "volver": "Zpět na {app}",
+    "otros": "Další dokumenty {app}"
+  },
+  "sk": {
+    "actualizado": "Posledná aktualizácia",
+    "responsable": "Prevádzkovateľ",
+    "mas": "Viac o {app}",
+    "volver": "Späť na {app}",
+    "otros": "Ďalšie dokumenty {app}"
+  },
+  "hu-HU": {
+    "actualizado": "Utolsó frissítés",
+    "responsable": "Adatkezelő",
+    "mas": "Továbbiak: {app}",
+    "volver": "Vissza: {app}",
+    "otros": "{app}: további dokumentumok"
+  },
+  "ro": {
+    "actualizado": "Ultima actualizare",
+    "responsable": "Operator",
+    "mas": "Mai multe despre {app}",
+    "volver": "Înapoi la {app}",
+    "otros": "Alte documente {app}"
+  },
+  "hr": {
+    "actualizado": "Zadnje ažuriranje",
+    "responsable": "Voditelj obrade",
+    "mas": "Više o {app}",
+    "volver": "Natrag na {app}",
+    "otros": "Ostali dokumenti: {app}"
+  },
+  "sl": {
+    "actualizado": "Zadnja posodobitev",
+    "responsable": "Upravljavec",
+    "mas": "Več o {app}",
+    "volver": "Nazaj na {app}",
+    "otros": "Drugi dokumenti: {app}"
+  },
+  "sr": {
+    "actualizado": "Последње ажурирање",
+    "responsable": "Руковалац",
+    "mas": "Више о {app}",
+    "volver": "Назад на {app}",
+    "otros": "Остала документа: {app}"
+  },
+  "mk-MK": {
+    "actualizado": "Последно ажурирање",
+    "responsable": "Контролор",
+    "mas": "Повеќе за {app}",
+    "volver": "Назад кон {app}",
+    "otros": "Други документи: {app}"
+  },
+  "sq": {
+    "actualizado": "Përditësimi i fundit",
+    "responsable": "Kontrolluesi",
+    "mas": "Më shumë për {app}",
+    "volver": "Kthehu te {app}",
+    "otros": "Dokumente të tjera: {app}"
+  },
+  "bg": {
+    "actualizado": "Последна актуализация",
+    "responsable": "Администратор",
+    "mas": "Още за {app}",
+    "volver": "Обратно към {app}",
+    "otros": "Други документи: {app}"
+  },
+  "el-GR": {
+    "actualizado": "Τελευταία ενημέρωση",
+    "responsable": "Υπεύθυνος",
+    "mas": "Περισσότερα για το {app}",
+    "volver": "Επιστροφή στο {app}",
+    "otros": "Άλλα έγγραφα: {app}"
+  },
+  "tr-TR": {
+    "actualizado": "Son güncelleme",
+    "responsable": "Veri sorumlusu",
+    "mas": "{app} hakkında daha fazlası",
+    "volver": "{app} sayfasına dön",
+    "otros": "Diğer {app} belgeleri"
+  },
+  "uk": {
+    "actualizado": "Останнє оновлення",
+    "responsable": "Контролер",
+    "mas": "Більше про {app}",
+    "volver": "Назад до {app}",
+    "otros": "Інші документи: {app}"
+  },
+  "be": {
+    "actualizado": "Апошняе абнаўленне",
+    "responsable": "Аператар",
+    "mas": "Больш пра {app}",
+    "volver": "Назад да {app}",
+    "otros": "Іншыя дакументы: {app}"
+  },
+  "ru-RU": {
+    "actualizado": "Последнее обновление",
+    "responsable": "Оператор",
+    "mas": "Больше о {app}",
+    "volver": "Назад к {app}",
+    "otros": "Другие документы: {app}"
+  }
+}

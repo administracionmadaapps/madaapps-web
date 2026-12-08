@@ -1,10 +1,16 @@
 /* Textos de la portada de Mada Apps en cada idioma.
-   - Clave = código de idioma (ISO 639-1). "imgs" = carpeta de capturas de Primrose AI ('' = español, en assets/primrose/).
-   - Para corregir un texto, cambiarlo aquí; index.html solo lleva el español como contenido por defecto.
-   - Los documentos legales de Primrose AI solo existen en español: "docs_note" lo avisa en los demás idiomas. */
+   - Clave = id del idioma de la app Snoozzy (`src/i18n/index.ts` de GetUp): son 38, y `generar-legales.mjs` falla si
+     aquí falta alguno o el nombre no coincide.
+   - "imgs" = carpeta de capturas de Primrose AI ('' = español, en assets/primrose/). Primrose AI solo está en diez
+     idiomas: en los demás, todo lo que no esté aquí sale en inglés (como hace la app), capturas incluidas.
+   - "short" = código que se ve en el selector; "legal" = carpeta de los documentos de Snoozzy en ese idioma
+     ('' = en castellano, snoozzy/privacidad.html).
+   - "sd*" = enlaces a los documentos de Snoozzy; "d*", a los de Primrose AI, que solo existen en español:
+     "docs_note" lo avisa en los demás idiomas. "title_snoozzy" lleva el lema que la app traduce en `bienvenida.lema`.
+   - Para corregir un texto, cambiarlo aquí; index.html solo lleva el español como contenido por defecto. */
 window.I18N = {
-  es: {
-    name: 'Español', imgs: '',
+  'es-ES': {
+    name: 'Español (España)', short: 'ES', legal: '', imgs: '',
     meta_desc: 'Mada Apps — desarrollo de aplicaciones móviles. Creadores de Primrose AI.',
     lang_label: 'Idioma',
     nav_apps: 'Aplicaciones', nav_contact: 'Contacto',
@@ -20,7 +26,10 @@ window.I18N = {
     c6t: 'Gestiona tus jardines.', c6d: 'Agrupa tus plantas en jardines, organiza tus espacios y simplifica el riego. Si tus jardines están al aire libre, te avisamos del tiempo adverso para que puedas proteger tus plantas.',
     c7t: '¿Reciben tus plantas la luz que necesitan?', c7d: 'Mide la luz que les llega a tus plantas para saber si están en el sitio adecuado.',
     docs_label: 'Información legal de Primrose AI',
-    view_snoozzy: 'Ver Snoozzy', snoozzy_alt: 'Botella de Snoozzy con un gato dormido', docs_label_snoozzy: 'Información legal de Snoozzy', title_snoozzy: 'Snoozzy. ¡No te pierdas ni un solo día!',
+    view_snoozzy: 'Ver Snoozzy', snoozzy_alt: 'Botella de Snoozzy con un gato dormido', docs_label_snoozzy: 'Información legal de Snoozzy',
+    sd1t: 'Protección de datos', sd1d: 'Qué datos se recogen, dónde se guardan y qué derechos tienes',
+    sd2t: 'Condiciones de uso',
+    pg_toc: 'En esta página', sd2d: 'Las condiciones para utilizar la aplicación', title_snoozzy: 'Snoozzy. ¡No te pierdas ni un solo día!',
     d1t: 'Protección de datos', d1d: 'Qué datos se recogen, dónde se guardan y qué derechos tienes',
     d2t: 'Condiciones de uso', d2d: 'Las condiciones para utilizar la aplicación',
     d3t: 'Uso de inteligencia artificial', d3d: 'Qué información se envía al modelo de IA y cuáles son los límites de sus respuestas',
@@ -31,8 +40,8 @@ window.I18N = {
     contact_html: '¿Quieres decirnos algo?<br>No te cortes.'
   },
 
-  en: {
-    name: 'English', imgs: 'en',
+  'en-US': {
+    name: 'English (US)', short: 'EN', legal: 'en-us', imgs: 'en',
     meta_desc: 'Mada Apps — mobile app development. Makers of Primrose AI.',
     lang_label: 'Language',
     nav_apps: 'Apps', nav_contact: 'Contact',
@@ -48,7 +57,10 @@ window.I18N = {
     c6t: 'Manage your gardens.', c6d: 'Group your plants into gardens, organise your spaces and make watering simpler. If your gardens are outdoors, we’ll alert you to adverse weather so you can protect your plants.',
     c7t: 'Are your plants getting the light they need?', c7d: 'Measure the light reaching your plants to find out whether they’re in the right spot.',
     docs_label: 'Primrose AI legal information',
-    view_snoozzy: 'View Snoozzy', snoozzy_alt: 'Snoozzy bottle with a sleeping cat', docs_label_snoozzy: 'Snoozzy legal information', title_snoozzy: 'Snoozzy. Don’t miss a single day!',
+    view_snoozzy: 'View Snoozzy', snoozzy_alt: 'Snoozzy bottle with a sleeping cat', docs_label_snoozzy: 'Snoozzy legal information',
+    sd1t: 'Data protection', sd1d: 'What data is collected, where it is stored and what your rights are',
+    sd2t: 'Terms of use',
+    pg_toc: 'On this page', sd2d: 'The terms for using the app', title_snoozzy: 'Snoozzy. Don\'t miss a single day!',
     d1t: 'Data protection', d1d: 'What data is collected, where it is stored and what your rights are',
     d2t: 'Terms of use', d2d: 'The terms for using the app',
     d3t: 'Use of artificial intelligence', d3d: 'What information is sent to the AI model and the limits of its responses',
@@ -59,8 +71,8 @@ window.I18N = {
     contact_html: 'Want to tell us something?<br>Don’t hold back.'
   },
 
-  de: {
-    name: 'Deutsch', imgs: 'de',
+  'de-DE': {
+    name: 'Deutsch', short: 'DE', legal: 'de-de', imgs: 'de',
     meta_desc: 'Mada Apps – Entwicklung mobiler Apps. Die Macher von Primrose AI.',
     lang_label: 'Sprache',
     nav_apps: 'Apps', nav_contact: 'Kontakt',
@@ -76,7 +88,10 @@ window.I18N = {
     c6t: 'Verwalte deine Gärten.', c6d: 'Fasse deine Pflanzen in Gärten zusammen, organisiere deine Bereiche und vereinfache das Gießen. Wenn deine Gärten im Freien liegen, warnen wir dich vor ungünstigen Wetterbedingungen, damit du deine Pflanzen schützen kannst.',
     c7t: 'Bekommen deine Pflanzen das Licht, das sie brauchen?', c7d: 'Miss das Licht, das deine Pflanzen erreicht, um zu wissen, ob sie am richtigen Platz stehen.',
     docs_label: 'Rechtliche Informationen zu Primrose AI',
-    view_snoozzy: 'Snoozzy ansehen', snoozzy_alt: 'Snoozzy-Flasche mit einer schlafenden Katze', docs_label_snoozzy: 'Rechtliche Informationen zu Snoozzy', title_snoozzy: 'Snoozzy. Verpasse keinen einzigen Tag!',
+    view_snoozzy: 'Snoozzy ansehen', snoozzy_alt: 'Snoozzy-Flasche mit einer schlafenden Katze', docs_label_snoozzy: 'Rechtliche Informationen zu Snoozzy',
+    sd1t: 'Datenschutz', sd1d: 'Welche Daten erfasst werden, wo sie gespeichert werden und welche Rechte du hast',
+    sd2t: 'Nutzungsbedingungen',
+    pg_toc: 'Auf dieser Seite', sd2d: 'Die Bedingungen für die Nutzung der App', title_snoozzy: 'Snoozzy. Verpass keinen einzigen Tag!',
     d1t: 'Datenschutz', d1d: 'Welche Daten erfasst werden, wo sie gespeichert werden und welche Rechte du hast',
     d2t: 'Nutzungsbedingungen', d2d: 'Die Bedingungen für die Nutzung der App',
     d3t: 'Einsatz künstlicher Intelligenz', d3d: 'Welche Informationen an das KI-Modell gesendet werden und welche Grenzen seine Antworten haben',
@@ -87,8 +102,8 @@ window.I18N = {
     contact_html: 'Möchtest du uns etwas sagen?<br>Nur zu.'
   },
 
-  da: {
-    name: 'Dansk', imgs: 'da',
+  'da-DK': {
+    name: 'Dansk', short: 'DA', legal: 'da-dk', imgs: 'da',
     meta_desc: 'Mada Apps – udvikling af mobilapps. Skaberne af Primrose AI.',
     lang_label: 'Sprog',
     nav_apps: 'Apps', nav_contact: 'Kontakt',
@@ -104,7 +119,10 @@ window.I18N = {
     c6t: 'Administrer dine haver.', c6d: 'Saml dine planter i haver, organisér dine områder, og gør vandingen enklere. Hvis dine haver er udendørs, advarer vi dig om dårligt vejr, så du kan beskytte dine planter.',
     c7t: 'Får dine planter det lys, de har brug for?', c7d: 'Mål lyset, der når dine planter, så du ved, om de står det rigtige sted.',
     docs_label: 'Juridisk information om Primrose AI',
-    view_snoozzy: 'Se Snoozzy', snoozzy_alt: 'Snoozzy-flaske med en sovende kat', docs_label_snoozzy: 'Juridisk information om Snoozzy', title_snoozzy: 'Snoozzy. Gå ikke glip af en eneste dag!',
+    view_snoozzy: 'Se Snoozzy', snoozzy_alt: 'Snoozzy-flaske med en sovende kat', docs_label_snoozzy: 'Juridisk information om Snoozzy',
+    sd1t: 'Databeskyttelse', sd1d: 'Hvilke data der indsamles, hvor de gemmes, og hvilke rettigheder du har',
+    sd2t: 'Brugsvilkår',
+    pg_toc: 'På denne side', sd2d: 'Vilkårene for at bruge appen', title_snoozzy: 'Snoozzy. Gå ikke glip af en eneste dag!',
     d1t: 'Databeskyttelse', d1d: 'Hvilke data der indsamles, hvor de gemmes, og hvilke rettigheder du har',
     d2t: 'Brugsvilkår', d2d: 'Vilkårene for at bruge appen',
     d3t: 'Brug af kunstig intelligens', d3d: 'Hvilke oplysninger der sendes til AI-modellen, og hvilke begrænsninger dens svar har',
@@ -115,8 +133,8 @@ window.I18N = {
     contact_html: 'Vil du fortælle os noget?<br>Bare skriv.'
   },
 
-  fr: {
-    name: 'Français', imgs: 'fr',
+  'fr-FR': {
+    name: 'Français', short: 'FR', legal: 'fr-fr', imgs: 'fr',
     meta_desc: 'Mada Apps — développement d’applications mobiles. Créateurs de Primrose AI.',
     lang_label: 'Langue',
     nav_apps: 'Applications', nav_contact: 'Contact',
@@ -132,7 +150,10 @@ window.I18N = {
     c6t: 'Gère tes jardins.', c6d: 'Regroupe tes plantes par jardin, organise tes espaces et simplifie l’arrosage. Si tes jardins sont à l’extérieur, nous te prévenons en cas de mauvais temps pour que tu puisses protéger tes plantes.',
     c7t: 'Tes plantes reçoivent-elles la lumière dont elles ont besoin ?', c7d: 'Mesure la lumière que reçoivent tes plantes pour savoir si elles sont au bon endroit.',
     docs_label: 'Informations légales de Primrose AI',
-    view_snoozzy: 'Voir Snoozzy', snoozzy_alt: 'Bouteille de Snoozzy avec un chat endormi', docs_label_snoozzy: 'Informations légales de Snoozzy', title_snoozzy: 'Snoozzy. Ne rate pas un seul jour !',
+    view_snoozzy: 'Voir Snoozzy', snoozzy_alt: 'Bouteille de Snoozzy avec un chat endormi', docs_label_snoozzy: 'Informations légales de Snoozzy',
+    sd1t: 'Protection des données', sd1d: 'Quelles données sont collectées, où elles sont conservées et quels sont tes droits',
+    sd2t: 'Conditions d’utilisation',
+    pg_toc: 'Sur cette page', sd2d: 'Les conditions d’utilisation de l’application', title_snoozzy: 'Snoozzy. Ne rate pas un seul jour !',
     d1t: 'Protection des données', d1d: 'Quelles données sont collectées, où elles sont conservées et quels sont tes droits',
     d2t: 'Conditions d’utilisation', d2d: 'Les conditions d’utilisation de l’application',
     d3t: 'Utilisation de l’intelligence artificielle', d3d: 'Quelles informations sont envoyées au modèle d’IA et quelles sont les limites de ses réponses',
@@ -143,8 +164,8 @@ window.I18N = {
     contact_html: 'Tu veux nous dire quelque chose ?<br>N’hésite pas.'
   },
 
-  el: {
-    name: 'Ελληνικά', imgs: 'el',
+  'el-GR': {
+    name: 'Ελληνικά', short: 'EL', legal: 'el-gr', imgs: 'el',
     meta_desc: 'Mada Apps — ανάπτυξη εφαρμογών για κινητά. Οι δημιουργοί του Primrose AI.',
     lang_label: 'Γλώσσα',
     nav_apps: 'Εφαρμογές', nav_contact: 'Επικοινωνία',
@@ -160,7 +181,10 @@ window.I18N = {
     c6t: 'Διαχειρίσου τους κήπους σου.', c6d: 'Ομαδοποίησε τα φυτά σου σε κήπους, οργάνωσε τους χώρους σου και απλοποίησε το πότισμα. Αν οι κήποι σου βρίσκονται σε εξωτερικό χώρο, σε ειδοποιούμε για δυσμενείς καιρικές συνθήκες ώστε να μπορείς να προστατέψεις τα φυτά σου.',
     c7t: 'Έχουν τα φυτά σου το φως που χρειάζονται;', c7d: 'Μέτρησε το φως που φτάνει στα φυτά σου για να ξέρεις αν βρίσκονται στο σωστό σημείο.',
     docs_label: 'Νομικές πληροφορίες του Primrose AI',
-    view_snoozzy: 'Δες το Snoozzy', snoozzy_alt: 'Μπουκάλι του Snoozzy με μια κοιμισμένη γάτα', docs_label_snoozzy: 'Νομικές πληροφορίες του Snoozzy', title_snoozzy: 'Snoozzy. Μη χάσεις ούτε μία μέρα!',
+    view_snoozzy: 'Δες το Snoozzy', snoozzy_alt: 'Μπουκάλι του Snoozzy με μια κοιμισμένη γάτα', docs_label_snoozzy: 'Νομικές πληροφορίες του Snoozzy',
+    sd1t: 'Προστασία δεδομένων', sd1d: 'Ποια δεδομένα συλλέγονται, πού αποθηκεύονται και ποια δικαιώματα έχεις',
+    sd2t: 'Όροι χρήσης',
+    pg_toc: 'Σε αυτή τη σελίδα', sd2d: 'Οι όροι χρήσης της εφαρμογής', title_snoozzy: 'Snoozzy. Μη χάσεις ούτε μία μέρα!',
     d1t: 'Προστασία δεδομένων', d1d: 'Ποια δεδομένα συλλέγονται, πού αποθηκεύονται και ποια δικαιώματα έχεις',
     d2t: 'Όροι χρήσης', d2d: 'Οι όροι χρήσης της εφαρμογής',
     d3t: 'Χρήση τεχνητής νοημοσύνης', d3d: 'Ποιες πληροφορίες αποστέλλονται στο μοντέλο τεχνητής νοημοσύνης και ποια είναι τα όρια των απαντήσεών του',
@@ -171,8 +195,8 @@ window.I18N = {
     contact_html: 'Θέλεις να μας πεις κάτι;<br>Μη διστάσεις.'
   },
 
-  it: {
-    name: 'Italiano', imgs: 'it',
+  'it-IT': {
+    name: 'Italiano', short: 'IT', legal: 'it-it', imgs: 'it',
     meta_desc: 'Mada Apps — sviluppo di app per dispositivi mobili. I creatori di Primrose AI.',
     lang_label: 'Lingua',
     nav_apps: 'App', nav_contact: 'Contatti',
@@ -188,7 +212,10 @@ window.I18N = {
     c6t: 'Gestisci i tuoi giardini.', c6d: 'Raggruppa le tue piante in giardini, organizza i tuoi spazi e semplifica le annaffiature. Se i tuoi giardini sono all’aperto, ti avvisiamo in caso di maltempo così puoi proteggere le tue piante.',
     c7t: 'Le tue piante ricevono la luce di cui hanno bisogno?', c7d: 'Misura la luce che arriva alle tue piante per sapere se sono nel posto giusto.',
     docs_label: 'Informazioni legali di Primrose AI',
-    view_snoozzy: 'Vedi Snoozzy', snoozzy_alt: 'Bottiglia di Snoozzy con un gatto addormentato', docs_label_snoozzy: 'Informazioni legali di Snoozzy', title_snoozzy: 'Snoozzy. Non perderti nemmeno un giorno!',
+    view_snoozzy: 'Vedi Snoozzy', snoozzy_alt: 'Bottiglia di Snoozzy con un gatto addormentato', docs_label_snoozzy: 'Informazioni legali di Snoozzy',
+    sd1t: 'Protezione dei dati', sd1d: 'Quali dati vengono raccolti, dove vengono conservati e quali diritti hai',
+    sd2t: 'Condizioni d’uso',
+    pg_toc: 'In questa pagina', sd2d: 'Le condizioni per utilizzare l’app', title_snoozzy: 'Snoozzy. Non perderti neanche un giorno!',
     d1t: 'Protezione dei dati', d1d: 'Quali dati vengono raccolti, dove vengono conservati e quali diritti hai',
     d2t: 'Condizioni d’uso', d2d: 'Le condizioni per utilizzare l’app',
     d3t: 'Uso dell’intelligenza artificiale', d3d: 'Quali informazioni vengono inviate al modello di IA e quali sono i limiti delle sue risposte',
@@ -199,8 +226,8 @@ window.I18N = {
     contact_html: 'Vuoi dirci qualcosa?<br>Non farti problemi.'
   },
 
-  pl: {
-    name: 'Polski', imgs: 'pl',
+  'pl-PL': {
+    name: 'Polski', short: 'PL', legal: 'pl-pl', imgs: 'pl',
     meta_desc: 'Mada Apps — tworzenie aplikacji mobilnych. Twórcy Primrose AI.',
     lang_label: 'Język',
     nav_apps: 'Aplikacje', nav_contact: 'Kontakt',
@@ -216,7 +243,10 @@ window.I18N = {
     c6t: 'Zarządzaj swoimi ogrodami.', c6d: 'Przypisuj rośliny do ogrodów, organizuj swoje przestrzenie i ułatw sobie podlewanie. Jeśli twoje ogrody znajdują się na zewnątrz, powiadomimy cię o niekorzystnych warunkach pogodowych, aby pomóc ci chronić twoje rośliny.',
     c7t: 'Czy twoje rośliny mają tyle światła, ile potrzebują?', c7d: 'Zmierz światło docierające do twoich roślin, żeby wiedzieć, czy stoją we właściwym miejscu.',
     docs_label: 'Informacje prawne Primrose AI',
-    view_snoozzy: 'Zobacz Snoozzy', snoozzy_alt: 'Butelka Snoozzy ze śpiącym kotem', docs_label_snoozzy: 'Informacje prawne Snoozzy', title_snoozzy: 'Snoozzy. Nie przegap ani jednego dnia!',
+    view_snoozzy: 'Zobacz Snoozzy', snoozzy_alt: 'Butelka Snoozzy ze śpiącym kotem', docs_label_snoozzy: 'Informacje prawne Snoozzy',
+    sd1t: 'Ochrona danych', sd1d: 'Jakie dane są zbierane, gdzie są przechowywane i jakie masz prawa',
+    sd2t: 'Warunki korzystania',
+    pg_toc: 'Na tej stronie', sd2d: 'Warunki korzystania z aplikacji', title_snoozzy: 'Snoozzy. Nie przegap ani jednego dnia!',
     d1t: 'Ochrona danych', d1d: 'Jakie dane są zbierane, gdzie są przechowywane i jakie masz prawa',
     d2t: 'Warunki korzystania', d2d: 'Warunki korzystania z aplikacji',
     d3t: 'Wykorzystanie sztucznej inteligencji', d3d: 'Jakie informacje są wysyłane do modelu AI i jakie są ograniczenia jego odpowiedzi',
@@ -227,8 +257,8 @@ window.I18N = {
     contact_html: 'Chcesz nam coś powiedzieć?<br>Śmiało.'
   },
 
-  pt: {
-    name: 'Português', imgs: 'pt',
+  'pt-PT': {
+    name: 'Português (Portugal)', short: 'PT', legal: 'pt-pt', imgs: 'pt',
     meta_desc: 'Mada Apps — desenvolvimento de aplicações móveis. Criadores da Primrose AI.',
     lang_label: 'Idioma',
     nav_apps: 'Aplicações', nav_contact: 'Contacto',
@@ -244,7 +274,10 @@ window.I18N = {
     c6t: 'Gere os teus jardins.', c6d: 'Agrupa as tuas plantas em jardins, organiza os teus espaços e simplifica a rega. Se os teus jardins estiverem ao ar livre, avisamos-te do mau tempo para que possas proteger as tuas plantas.',
     c7t: 'As tuas plantas recebem a luz de que precisam?', c7d: 'Mede a luz que chega às tuas plantas para saberes se estão no sítio certo.',
     docs_label: 'Informação legal da Primrose AI',
-    view_snoozzy: 'Ver Snoozzy', snoozzy_alt: 'Garrafa da Snoozzy com um gato a dormir', docs_label_snoozzy: 'Informação legal da Snoozzy', title_snoozzy: 'Snoozzy. Não percas nem um único dia!',
+    view_snoozzy: 'Ver Snoozzy', snoozzy_alt: 'Garrafa da Snoozzy com um gato a dormir', docs_label_snoozzy: 'Informação legal da Snoozzy',
+    sd1t: 'Proteção de dados', sd1d: 'Que dados são recolhidos, onde são guardados e que direitos tens',
+    sd2t: 'Condições de utilização',
+    pg_toc: 'Nesta página', sd2d: 'As condições para utilizar a aplicação', title_snoozzy: 'Snoozzy. Não percas nem um só dia!',
     d1t: 'Proteção de dados', d1d: 'Que dados são recolhidos, onde são guardados e que direitos tens',
     d2t: 'Condições de utilização', d2d: 'As condições para utilizar a aplicação',
     d3t: 'Utilização de inteligência artificial', d3d: 'Que informações são enviadas ao modelo de IA e quais são os limites das suas respostas',
@@ -255,8 +288,8 @@ window.I18N = {
     contact_html: 'Queres dizer-nos alguma coisa?<br>Está à vontade.'
   },
 
-  sv: {
-    name: 'Svenska', imgs: 'sv',
+  'sv-SE': {
+    name: 'Svenska', short: 'SV', legal: 'sv-se', imgs: 'sv',
     meta_desc: 'Mada Apps – utveckling av mobilappar. Skaparna av Primrose AI.',
     lang_label: 'Språk',
     nav_apps: 'Appar', nav_contact: 'Kontakt',
@@ -272,7 +305,10 @@ window.I18N = {
     c6t: 'Hantera dina trädgårdar.', c6d: 'Samla dina växter i trädgårdar, organisera dina utrymmen och förenkla vattningen. Om dina trädgårdar ligger utomhus varnar vi dig för dåligt väder så att du kan skydda dina växter.',
     c7t: 'Får dina växter det ljus de behöver?', c7d: 'Mät ljuset som når dina växter för att veta om de står på rätt plats.',
     docs_label: 'Juridisk information om Primrose AI',
-    view_snoozzy: 'Visa Snoozzy', snoozzy_alt: 'Snoozzy-flaska med en sovande katt', docs_label_snoozzy: 'Juridisk information om Snoozzy', title_snoozzy: 'Snoozzy. Missa inte en enda dag!',
+    view_snoozzy: 'Visa Snoozzy', snoozzy_alt: 'Snoozzy-flaska med en sovande katt', docs_label_snoozzy: 'Juridisk information om Snoozzy',
+    sd1t: 'Dataskydd', sd1d: 'Vilka uppgifter som samlas in, var de lagras och vilka rättigheter du har',
+    sd2t: 'Användarvillkor',
+    pg_toc: 'På den här sidan', sd2d: 'Villkoren för att använda appen', title_snoozzy: 'Snoozzy. Missa inte en enda dag!',
     d1t: 'Dataskydd', d1d: 'Vilka uppgifter som samlas in, var de lagras och vilka rättigheter du har',
     d2t: 'Användarvillkor', d2d: 'Villkoren för att använda appen',
     d3t: 'Användning av artificiell intelligens', d3d: 'Vilken information som skickas till AI-modellen och vilka begränsningar dess svar har',
@@ -281,5 +317,379 @@ window.I18N = {
     back_top: 'Till toppen', back_home: 'Till startsidan',
     legal_notice: 'Juridisk information',
     contact_html: 'Vill du säga något till oss?<br>Tveka inte.'
-  }
+  },
+  'ca': {
+    name: 'Català', short: 'CA', legal: 'ca',
+    meta_desc: 'Mada Apps — desenvolupament d’aplicacions per a mòbils. Els creadors de Primrose AI.', lang_label: 'Idioma',
+    nav_apps: 'Aplicacions', nav_contact: 'Contacte',
+    stage_label: 'Les nostres aplicacions', view_primrose: 'Veure Primrose AI', bottles_alt: 'Ampolles de Primrose AI',
+    soon: 'PRÒXIMAMENT', soon_aria: 'pròximament',
+    docs_label: 'Informació legal de Primrose AI', docs_note: 'Els documents legals estan disponibles en castellà.',
+    back_top: 'Torna amunt', back_home: 'Torna a l’inici',
+    legal_notice: 'Avís legal', contact_html: 'Vols dir-nos alguna cosa?<br>No et tallis.',
+    view_snoozzy: 'Veure Snoozzy', snoozzy_alt: 'Ampolla de Snoozzy amb un gat adormit', docs_label_snoozzy: 'Informació legal de Snoozzy',
+    title_snoozzy: 'Snoozzy. No et perdis ni un sol dia!',
+    sd1t: 'Política de privadesa', sd1d: 'Quines dades es recullen, on es guarden i quins drets tens',
+    sd2t: 'Termes i condicions', sd2d: 'Les condicions per utilitzar l’aplicació',
+    pg_toc: 'En aquesta pàgina'
+  },
+  'eu-ES': {
+    name: 'Euskara', short: 'EU', legal: 'eu-es',
+    meta_desc: 'Mada Apps — mugikorrerako aplikazioen garapena. Primrose AI-ren egileak.', lang_label: 'Hizkuntza',
+    nav_apps: 'Aplikazioak', nav_contact: 'Kontaktua',
+    stage_label: 'Gure aplikazioak', view_primrose: 'Ikusi Primrose AI', bottles_alt: 'Primrose AI-ren botilak',
+    soon: 'LASTER', soon_aria: 'laster',
+    docs_label: 'Primrose AI-ren informazio juridikoa', docs_note: 'Dokumentu juridikoak gaztelaniaz daude eskuragarri.',
+    back_top: 'Joan gora', back_home: 'Itzuli hasierara',
+    legal_notice: 'Lege-oharra', contact_html: 'Zerbait esan nahi diguzu?<br>Ez izan lotsarik.',
+    view_snoozzy: 'Ikusi Snoozzy', snoozzy_alt: 'Snoozzy-ren botila, katu lo batekin', docs_label_snoozzy: 'Snoozzy-ren informazio juridikoa',
+    title_snoozzy: 'Snoozzy. Ez galdu egun bakar bat ere!',
+    sd1t: 'Pribatutasun-politika', sd1d: 'Zer datu biltzen diren, non gordetzen diren eta zer eskubide dituzun',
+    sd2t: 'Termino eta baldintzak', sd2d: 'Aplikazioa erabiltzeko baldintzak',
+    pg_toc: 'Orri honetan'
+  },
+  'gl-ES': {
+    name: 'Galego', short: 'GL', legal: 'gl-es',
+    meta_desc: 'Mada Apps — desenvolvemento de aplicacións móbiles. Os creadores de Primrose AI.', lang_label: 'Idioma',
+    nav_apps: 'Aplicacións', nav_contact: 'Contacto',
+    stage_label: 'As nosas aplicacións', view_primrose: 'Ver Primrose AI', bottles_alt: 'Botellas de Primrose AI',
+    soon: 'PRÓXIMAMENTE', soon_aria: 'próximamente',
+    docs_label: 'Información legal de Primrose AI', docs_note: 'Os documentos legais están dispoñibles en castelán.',
+    back_top: 'Volver arriba', back_home: 'Volver ao inicio',
+    legal_notice: 'Aviso legal', contact_html: 'Queres dicirnos algo?<br>Non te cortes.',
+    view_snoozzy: 'Ver Snoozzy', snoozzy_alt: 'Botella de Snoozzy cun gato durmido', docs_label_snoozzy: 'Información legal de Snoozzy',
+    title_snoozzy: 'Snoozzy. Non perdas nin un só día!',
+    sd1t: 'Política de privacidade', sd1d: 'Que datos se recollen, onde se gardan e que dereitos tes',
+    sd2t: 'Termos e condicións', sd2d: 'As condicións para usar a aplicación',
+    pg_toc: 'Nesta páxina'
+  },
+  'nl-NL': {
+    name: 'Nederlands', short: 'NL', legal: 'nl-nl',
+    meta_desc: 'Mada Apps — ontwikkeling van mobiele apps. De makers van Primrose AI.', lang_label: 'Taal',
+    nav_apps: 'Apps', nav_contact: 'Contact',
+    stage_label: 'Onze apps', view_primrose: 'Primrose AI bekijken', bottles_alt: 'Flessen van Primrose AI',
+    soon: 'BINNENKORT', soon_aria: 'binnenkort',
+    docs_label: 'Juridische informatie over Primrose AI', docs_note: 'De juridische documenten zijn beschikbaar in het Spaans.',
+    back_top: 'Terug naar boven', back_home: 'Terug naar het begin',
+    legal_notice: 'Juridische kennisgeving', contact_html: 'Wil je ons iets vertellen?<br>Aarzel niet.',
+    view_snoozzy: 'Snoozzy bekijken', snoozzy_alt: 'Snoozzy-fles met een slapende kat', docs_label_snoozzy: 'Juridische informatie over Snoozzy',
+    title_snoozzy: 'Snoozzy. Mis geen enkele dag!',
+    sd1t: 'Privacybeleid', sd1d: 'Welke gegevens worden verzameld, waar ze worden bewaard en welke rechten je hebt',
+    sd2t: 'Algemene voorwaarden', sd2d: 'De voorwaarden voor het gebruik van de app',
+    pg_toc: 'Op deze pagina'
+  },
+  'no-NO': {
+    name: 'Norsk', short: 'NO', legal: 'no-no',
+    meta_desc: 'Mada Apps — utvikling av mobilapper. Skaperne av Primrose AI.', lang_label: 'Språk',
+    nav_apps: 'Apper', nav_contact: 'Kontakt',
+    stage_label: 'Appene våre', view_primrose: 'Se Primrose AI', bottles_alt: 'Flasker fra Primrose AI',
+    soon: 'KOMMER SNART', soon_aria: 'kommer snart',
+    docs_label: 'Juridisk informasjon om Primrose AI', docs_note: 'De juridiske dokumentene er tilgjengelige på spansk.',
+    back_top: 'Til toppen', back_home: 'Til startsiden',
+    legal_notice: 'Juridisk informasjon', contact_html: 'Vil du si oss noe?<br>Ikke nøl.',
+    view_snoozzy: 'Se Snoozzy', snoozzy_alt: 'Snoozzy-flaske med en sovende katt', docs_label_snoozzy: 'Juridisk informasjon om Snoozzy',
+    title_snoozzy: 'Snoozzy. Ikke gå glipp av en eneste dag!',
+    sd1t: 'Personvernerklæring', sd1d: 'Hvilke data som samles inn, hvor de lagres og hvilke rettigheter du har',
+    sd2t: 'Vilkår og betingelser', sd2d: 'Vilkårene for bruk av appen',
+    pg_toc: 'På denne siden'
+  },
+  'fi-FI': {
+    name: 'Suomi', short: 'FI', legal: 'fi-fi',
+    meta_desc: 'Mada Apps — mobiilisovellusten kehitystä. Primrose AI:n tekijät.', lang_label: 'Kieli',
+    nav_apps: 'Sovellukset', nav_contact: 'Yhteystiedot',
+    stage_label: 'Sovelluksemme', view_primrose: 'Katso Primrose AI', bottles_alt: 'Primrose AI:n pullot',
+    soon: 'TULOSSA PIAN', soon_aria: 'tulossa pian',
+    docs_label: 'Primrose AI:n oikeudelliset tiedot', docs_note: 'Oikeudelliset asiakirjat ovat saatavilla espanjaksi.',
+    back_top: 'Takaisin ylös', back_home: 'Takaisin etusivulle',
+    legal_notice: 'Oikeudellinen huomautus', contact_html: 'Haluatko sanoa meille jotain?<br>Älä epäröi.',
+    view_snoozzy: 'Katso Snoozzy', snoozzy_alt: 'Snoozzy-pullo ja nukkuva kissa', docs_label_snoozzy: 'Snoozzyn oikeudelliset tiedot',
+    title_snoozzy: 'Snoozzy. Älä menetä yhtäkään päivää!',
+    sd1t: 'Tietosuojakäytäntö', sd1d: 'Mitä tietoja kerätään, missä niitä säilytetään ja mitkä oikeutesi ovat',
+    sd2t: 'Käyttöehdot', sd2d: 'Sovelluksen käyttöehdot',
+    pg_toc: 'Tällä sivulla'
+  },
+  'is-IS': {
+    name: 'Íslenska', short: 'IS', legal: 'is-is',
+    meta_desc: 'Mada Apps — þróun smáforrita. Höfundar Primrose AI.', lang_label: 'Tungumál',
+    nav_apps: 'Forrit', nav_contact: 'Hafa samband',
+    stage_label: 'Forritin okkar', view_primrose: 'Skoða Primrose AI', bottles_alt: 'Flöskur frá Primrose AI',
+    soon: 'KEMUR BRÁÐLEGA', soon_aria: 'kemur bráðlega',
+    docs_label: 'Lagalegar upplýsingar um Primrose AI', docs_note: 'Lagaleg skjöl eru aðeins fáanleg á spænsku.',
+    back_top: 'Aftur efst', back_home: 'Aftur á forsíðu',
+    legal_notice: 'Lagalegur fyrirvari', contact_html: 'Viltu segja okkur eitthvað?<br>Ekki hika.',
+    view_snoozzy: 'Skoða Snoozzy', snoozzy_alt: 'Snoozzy-flaska með sofandi ketti', docs_label_snoozzy: 'Lagalegar upplýsingar um Snoozzy',
+    title_snoozzy: 'Snoozzy. Ekki missa af einum einasta degi!',
+    sd1t: 'Persónuverndarstefna', sd1d: 'Hvaða gögnum er safnað, hvar þau eru geymd og hver réttindi þín eru',
+    sd2t: 'Skilmálar', sd2d: 'Skilmálar um notkun forritsins',
+    pg_toc: 'Á þessari síðu'
+  },
+  'et': {
+    name: 'Eesti', short: 'ET', legal: 'et',
+    meta_desc: 'Mada Apps — mobiilirakenduste arendus. Primrose AI loojad.', lang_label: 'Keel',
+    nav_apps: 'Rakendused', nav_contact: 'Kontakt',
+    stage_label: 'Meie rakendused', view_primrose: 'Vaata Primrose AI-d', bottles_alt: 'Primrose AI pudelid',
+    soon: 'TULEKUL', soon_aria: 'tulekul',
+    docs_label: 'Primrose AI õiguslik teave', docs_note: 'Õiguslikud dokumendid on saadaval hispaania keeles.',
+    back_top: 'Tagasi üles', back_home: 'Tagasi avalehele',
+    legal_notice: 'Õiguslik teave', contact_html: 'Tahad meile midagi öelda?<br>Ära kõhkle.',
+    view_snoozzy: 'Vaata Snoozzyt', snoozzy_alt: 'Snoozzy pudel magava kassiga', docs_label_snoozzy: 'Snoozzy õiguslik teave',
+    title_snoozzy: 'Snoozzy. Ära jäta ühtegi päeva vahele!',
+    sd1t: 'Privaatsuspoliitika', sd1d: 'Milliseid andmeid kogutakse, kus neid hoitakse ja millised õigused sul on',
+    sd2t: 'Kasutustingimused', sd2d: 'Rakenduse kasutustingimused',
+    pg_toc: 'Sellel lehel'
+  },
+  'lv': {
+    name: 'Latviešu', short: 'LV', legal: 'lv',
+    meta_desc: 'Mada Apps — mobilo lietotņu izstrāde. Primrose AI radītāji.', lang_label: 'Valoda',
+    nav_apps: 'Lietotnes', nav_contact: 'Kontakti',
+    stage_label: 'Mūsu lietotnes', view_primrose: 'Skatīt Primrose AI', bottles_alt: 'Primrose AI pudeles',
+    soon: 'DRĪZUMĀ', soon_aria: 'drīzumā',
+    docs_label: 'Primrose AI juridiskā informācija', docs_note: 'Juridiskie dokumenti ir pieejami spāņu valodā.',
+    back_top: 'Atpakaļ uz augšu', back_home: 'Atpakaļ uz sākumlapu',
+    legal_notice: 'Juridiskā informācija', contact_html: 'Vēlies mums kaut ko pateikt?<br>Nekautrējies.',
+    view_snoozzy: 'Skatīt Snoozzy', snoozzy_alt: 'Snoozzy pudele ar guļošu kaķi', docs_label_snoozzy: 'Snoozzy juridiskā informācija',
+    title_snoozzy: 'Snoozzy. Nepalaid garām nevienu dienu!',
+    sd1t: 'Privātuma politika', sd1d: 'Kādi dati tiek vākti, kur tie tiek glabāti un kādas ir tavas tiesības',
+    sd2t: 'Noteikumi un nosacījumi', sd2d: 'Lietotnes izmantošanas noteikumi',
+    pg_toc: 'Šajā lapā'
+  },
+  'lt': {
+    name: 'Lietuvių', short: 'LT', legal: 'lt',
+    meta_desc: 'Mada Apps — mobiliųjų programėlių kūrimas. „Primrose AI“ kūrėjai.', lang_label: 'Kalba',
+    nav_apps: 'Programėlės', nav_contact: 'Kontaktai',
+    stage_label: 'Mūsų programėlės', view_primrose: 'Žiūrėti „Primrose AI“', bottles_alt: '„Primrose AI“ buteliai',
+    soon: 'NETRUKUS', soon_aria: 'netrukus',
+    docs_label: '„Primrose AI“ teisinė informacija', docs_note: 'Teisiniai dokumentai pateikiami ispanų kalba.',
+    back_top: 'Atgal į viršų', back_home: 'Atgal į pradžią',
+    legal_notice: 'Teisinė informacija', contact_html: 'Nori mums ką nors pasakyti?<br>Nedvejok.',
+    view_snoozzy: 'Žiūrėti „Snoozzy“', snoozzy_alt: '„Snoozzy“ butelis su miegančia kate', docs_label_snoozzy: '„Snoozzy“ teisinė informacija',
+    title_snoozzy: 'Snoozzy. Nepraleisk nė vienos dienos!',
+    sd1t: 'Privatumo politika', sd1d: 'Kokie duomenys renkami, kur jie saugomi ir kokias teises turi',
+    sd2t: 'Taisyklės ir sąlygos', sd2d: 'Programėlės naudojimo sąlygos',
+    pg_toc: 'Šiame puslapyje'
+  },
+  'cs-CZ': {
+    name: 'Čeština', short: 'CS', legal: 'cs-cz',
+    meta_desc: 'Mada Apps — vývoj mobilních aplikací. Tvůrci Primrose AI.', lang_label: 'Jazyk',
+    nav_apps: 'Aplikace', nav_contact: 'Kontakt',
+    stage_label: 'Naše aplikace', view_primrose: 'Zobrazit Primrose AI', bottles_alt: 'Lahve Primrose AI',
+    soon: 'BRZY', soon_aria: 'brzy',
+    docs_label: 'Právní informace o Primrose AI', docs_note: 'Právní dokumenty jsou k dispozici ve španělštině.',
+    back_top: 'Zpět nahoru', back_home: 'Zpět na úvodní stránku',
+    legal_notice: 'Právní upozornění', contact_html: 'Chceš nám něco říct?<br>Nestyď se.',
+    view_snoozzy: 'Zobrazit Snoozzy', snoozzy_alt: 'Lahev Snoozzy se spící kočkou', docs_label_snoozzy: 'Právní informace o Snoozzy',
+    title_snoozzy: 'Snoozzy. Nepropásni ani jeden den!',
+    sd1t: 'Zásady ochrany soukromí', sd1d: 'Jaké údaje se shromažďují, kde se ukládají a jaká máš práva',
+    sd2t: 'Smluvní podmínky', sd2d: 'Podmínky používání aplikace',
+    pg_toc: 'Na této stránce'
+  },
+  'sk': {
+    name: 'Slovenčina', short: 'SK', legal: 'sk',
+    meta_desc: 'Mada Apps — vývoj mobilných aplikácií. Tvorcovia Primrose AI.', lang_label: 'Jazyk',
+    nav_apps: 'Aplikácie', nav_contact: 'Kontakt',
+    stage_label: 'Naše aplikácie', view_primrose: 'Zobraziť Primrose AI', bottles_alt: 'Fľaše Primrose AI',
+    soon: 'ČOSKORO', soon_aria: 'čoskoro',
+    docs_label: 'Právne informácie o Primrose AI', docs_note: 'Právne dokumenty sú k dispozícii v španielčine.',
+    back_top: 'Späť hore', back_home: 'Späť na úvodnú stránku',
+    legal_notice: 'Právne upozornenie', contact_html: 'Chceš nám niečo povedať?<br>Nehanbi sa.',
+    view_snoozzy: 'Zobraziť Snoozzy', snoozzy_alt: 'Fľaša Snoozzy so spiacou mačkou', docs_label_snoozzy: 'Právne informácie o Snoozzy',
+    title_snoozzy: 'Snoozzy. Nezmeškaj ani jeden deň!',
+    sd1t: 'Zásady ochrany súkromia', sd1d: 'Aké údaje sa zhromažďujú, kde sa ukladajú a aké máš práva',
+    sd2t: 'Zmluvné podmienky', sd2d: 'Podmienky používania aplikácie',
+    pg_toc: 'Na tejto stránke'
+  },
+  'hu-HU': {
+    name: 'Magyar', short: 'HU', legal: 'hu-hu',
+    meta_desc: 'Mada Apps — mobilalkalmazás-fejlesztés. A Primrose AI készítői.', lang_label: 'Nyelv',
+    nav_apps: 'Alkalmazások', nav_contact: 'Kapcsolat',
+    stage_label: 'Alkalmazásaink', view_primrose: 'Primrose AI megtekintése', bottles_alt: 'Primrose AI palackok',
+    soon: 'HAMAROSAN', soon_aria: 'hamarosan',
+    docs_label: 'A Primrose AI jogi információi', docs_note: 'A jogi dokumentumok spanyol nyelven érhetők el.',
+    back_top: 'Vissza a tetejére', back_home: 'Vissza a kezdőlapra',
+    legal_notice: 'Jogi nyilatkozat', contact_html: 'Szeretnél üzenni nekünk?<br>Ne szégyellősködj.',
+    view_snoozzy: 'Snoozzy megtekintése', snoozzy_alt: 'Snoozzy palack egy alvó macskával', docs_label_snoozzy: 'A Snoozzy jogi információi',
+    title_snoozzy: 'Snoozzy. Egyetlen napot se hagyj ki!',
+    sd1t: 'Adatvédelmi irányelvek', sd1d: 'Milyen adatokat gyűjtünk, hol tároljuk őket, és milyen jogaid vannak',
+    sd2t: 'Felhasználási feltételek', sd2d: 'Az alkalmazás használatának feltételei',
+    pg_toc: 'Ezen az oldalon'
+  },
+  'ro': {
+    name: 'Română', short: 'RO', legal: 'ro',
+    meta_desc: 'Mada Apps — dezvoltare de aplicații mobile. Creatorii Primrose AI.', lang_label: 'Limbă',
+    nav_apps: 'Aplicații', nav_contact: 'Contact',
+    stage_label: 'Aplicațiile noastre', view_primrose: 'Vezi Primrose AI', bottles_alt: 'Sticle Primrose AI',
+    soon: 'ÎN CURÂND', soon_aria: 'în curând',
+    docs_label: 'Informații juridice despre Primrose AI', docs_note: 'Documentele juridice sunt disponibile în spaniolă.',
+    back_top: 'Înapoi sus', back_home: 'Înapoi la pagina principală',
+    legal_notice: 'Notă juridică', contact_html: 'Vrei să ne spui ceva?<br>Nu te sfii.',
+    view_snoozzy: 'Vezi Snoozzy', snoozzy_alt: 'Sticlă Snoozzy cu o pisică adormită', docs_label_snoozzy: 'Informații juridice despre Snoozzy',
+    title_snoozzy: 'Snoozzy. Nu rata nicio zi!',
+    sd1t: 'Politica de confidențialitate', sd1d: 'Ce date sunt colectate, unde sunt păstrate și ce drepturi ai',
+    sd2t: 'Termeni și condiții', sd2d: 'Condițiile de utilizare a aplicației',
+    pg_toc: 'Pe această pagină'
+  },
+  'hr': {
+    name: 'Hrvatski', short: 'HR', legal: 'hr',
+    meta_desc: 'Mada Apps — razvoj mobilnih aplikacija. Tvorci Primrose AI-ja.', lang_label: 'Jezik',
+    nav_apps: 'Aplikacije', nav_contact: 'Kontakt',
+    stage_label: 'Naše aplikacije', view_primrose: 'Pogledaj Primrose AI', bottles_alt: 'Boce Primrose AI-ja',
+    soon: 'USKORO', soon_aria: 'uskoro',
+    docs_label: 'Pravne informacije o Primrose AI-ju', docs_note: 'Pravni dokumenti dostupni su na španjolskom.',
+    back_top: 'Natrag na vrh', back_home: 'Natrag na početnu stranicu',
+    legal_notice: 'Pravna napomena', contact_html: 'Želiš nam nešto reći?<br>Ne ustručavaj se.',
+    view_snoozzy: 'Pogledaj Snoozzy', snoozzy_alt: 'Boca Snoozzyja s mačkom koja spava', docs_label_snoozzy: 'Pravne informacije o Snoozzyju',
+    title_snoozzy: 'Snoozzy. Ne propusti nijedan dan!',
+    sd1t: 'Pravila o privatnosti', sd1d: 'Koji se podaci prikupljaju, gdje se pohranjuju i koja prava imaš',
+    sd2t: 'Uvjeti korištenja', sd2d: 'Uvjeti korištenja aplikacije',
+    pg_toc: 'Na ovoj stranici'
+  },
+  'sl': {
+    name: 'Slovenščina', short: 'SL', legal: 'sl',
+    meta_desc: 'Mada Apps — razvoj mobilnih aplikacij. Ustvarjalci Primrose AI.', lang_label: 'Jezik',
+    nav_apps: 'Aplikacije', nav_contact: 'Kontakt',
+    stage_label: 'Naše aplikacije', view_primrose: 'Poglej Primrose AI', bottles_alt: 'Steklenice Primrose AI',
+    soon: 'KMALU', soon_aria: 'kmalu',
+    docs_label: 'Pravne informacije o Primrose AI', docs_note: 'Pravni dokumenti so na voljo v španščini.',
+    back_top: 'Nazaj na vrh', back_home: 'Nazaj na začetno stran',
+    legal_notice: 'Pravno obvestilo', contact_html: 'Nam želiš kaj povedati?<br>Ne omahuj.',
+    view_snoozzy: 'Poglej Snoozzy', snoozzy_alt: 'Steklenica Snoozzy s speče mačko', docs_label_snoozzy: 'Pravne informacije o Snoozzy',
+    title_snoozzy: 'Snoozzy. Ne zamudi niti enega dne!',
+    sd1t: 'Pravilnik o zasebnosti', sd1d: 'Kateri podatki se zbirajo, kje se hranijo in katere pravice imaš',
+    sd2t: 'Pogoji uporabe', sd2d: 'Pogoji uporabe aplikacije',
+    pg_toc: 'Na tej strani'
+  },
+  'sr': {
+    name: 'Српски', short: 'SR', legal: 'sr',
+    meta_desc: 'Mada Apps — развој мобилних апликација. Творци Primrose AI.', lang_label: 'Језик',
+    nav_apps: 'Апликације', nav_contact: 'Контакт',
+    stage_label: 'Наше апликације', view_primrose: 'Погледај Primrose AI', bottles_alt: 'Флаше Primrose AI',
+    soon: 'УСКОРО', soon_aria: 'ускоро',
+    docs_label: 'Правне информације о Primrose AI', docs_note: 'Правни документи су доступни на шпанском.',
+    back_top: 'Назад на врх', back_home: 'Назад на почетну страницу',
+    legal_notice: 'Правна напомена', contact_html: 'Желиш нешто да нам кажеш?<br>Не устручавај се.',
+    view_snoozzy: 'Погледај Snoozzy', snoozzy_alt: 'Флаша Snoozzy са мачком која спава', docs_label_snoozzy: 'Правне информације о Snoozzy',
+    title_snoozzy: 'Snoozzy. Не пропусти ниједан дан!',
+    sd1t: 'Политика приватности', sd1d: 'Који се подаци прикупљају, где се чувају и која права имаш',
+    sd2t: 'Услови коришћења', sd2d: 'Услови коришћења апликације',
+    pg_toc: 'На овој страници'
+  },
+  'mk-MK': {
+    name: 'Македонски', short: 'MK', legal: 'mk-mk',
+    meta_desc: 'Mada Apps — развој на мобилни апликации. Создателите на Primrose AI.', lang_label: 'Јазик',
+    nav_apps: 'Апликации', nav_contact: 'Контакт',
+    stage_label: 'Нашите апликации', view_primrose: 'Погледни го Primrose AI', bottles_alt: 'Шишиња на Primrose AI',
+    soon: 'ВОСКОРО', soon_aria: 'воскоро',
+    docs_label: 'Правни информации за Primrose AI', docs_note: 'Правните документи се достапни на шпански.',
+    back_top: 'Назад на врвот', back_home: 'Назад на почетната страница',
+    legal_notice: 'Правна напомена', contact_html: 'Сакаш да ни кажеш нешто?<br>Не се срамеж.',
+    view_snoozzy: 'Погледни го Snoozzy', snoozzy_alt: 'Шише на Snoozzy со мачка што спие', docs_label_snoozzy: 'Правни информации за Snoozzy',
+    title_snoozzy: 'Snoozzy. Не пропуштај ниту еден ден!',
+    sd1t: 'Политика за приватност', sd1d: 'Кои податоци се собираат, каде се чуваат и какви права имаш',
+    sd2t: 'Услови за користење', sd2d: 'Условите за користење на апликацијата',
+    pg_toc: 'На оваа страница'
+  },
+  'sq': {
+    name: 'Shqip', short: 'SQ', legal: 'sq',
+    meta_desc: 'Mada Apps — zhvillim aplikacionesh për celular. Krijuesit e Primrose AI.', lang_label: 'Gjuha',
+    nav_apps: 'Aplikacionet', nav_contact: 'Kontakti',
+    stage_label: 'Aplikacionet tona', view_primrose: 'Shiko Primrose AI', bottles_alt: 'Shishet e Primrose AI',
+    soon: 'SË SHPEJTI', soon_aria: 'së shpejti',
+    docs_label: 'Informacione ligjore për Primrose AI', docs_note: 'Dokumentet ligjore janë të disponueshme në spanjisht.',
+    back_top: 'Kthehu lart', back_home: 'Kthehu në faqen kryesore',
+    legal_notice: 'Njoftim ligjor', contact_html: 'Dëshiron të na thuash diçka?<br>Mos ngurro.',
+    view_snoozzy: 'Shiko Snoozzy', snoozzy_alt: 'Shishja e Snoozzy me një mace që fle', docs_label_snoozzy: 'Informacione ligjore për Snoozzy',
+    title_snoozzy: 'Snoozzy. Mos humb asnjë ditë!',
+    sd1t: 'Politika e privatësisë', sd1d: 'Cilat të dhëna mblidhen, ku ruhen dhe çfarë të drejtash ke',
+    sd2t: 'Termat dhe kushtet', sd2d: 'Kushtet për përdorimin e aplikacionit',
+    pg_toc: 'Në këtë faqe'
+  },
+  'bg': {
+    name: 'Български', short: 'BG', legal: 'bg',
+    meta_desc: 'Mada Apps — разработка на мобилни приложения. Създателите на Primrose AI.', lang_label: 'Език',
+    nav_apps: 'Приложения', nav_contact: 'Контакт',
+    stage_label: 'Нашите приложения', view_primrose: 'Виж Primrose AI', bottles_alt: 'Бутилки на Primrose AI',
+    soon: 'СКОРО', soon_aria: 'скоро',
+    docs_label: 'Правна информация за Primrose AI', docs_note: 'Правните документи са налични на испански.',
+    back_top: 'Обратно нагоре', back_home: 'Обратно към началото',
+    legal_notice: 'Правна информация', contact_html: 'Искаш да ни кажеш нещо?<br>Не се колебай.',
+    view_snoozzy: 'Виж Snoozzy', snoozzy_alt: 'Бутилка на Snoozzy със спяща котка', docs_label_snoozzy: 'Правна информация за Snoozzy',
+    title_snoozzy: 'Snoozzy. Не изпускай нито един ден!',
+    sd1t: 'Политика за поверителност', sd1d: 'Какви данни се събират, къде се съхраняват и какви права имаш',
+    sd2t: 'Общи условия', sd2d: 'Условията за използване на приложението',
+    pg_toc: 'На тази страница'
+  },
+  'tr-TR': {
+    name: 'Türkçe', short: 'TR', legal: 'tr-tr',
+    meta_desc: 'Mada Apps — mobil uygulama geliştirme. Primrose AI’ın yapımcıları.', lang_label: 'Dil',
+    nav_apps: 'Uygulamalar', nav_contact: 'İletişim',
+    stage_label: 'Uygulamalarımız', view_primrose: 'Primrose AI’ı gör', bottles_alt: 'Primrose AI şişeleri',
+    soon: 'YAKINDA', soon_aria: 'yakında',
+    docs_label: 'Primrose AI yasal bilgileri', docs_note: 'Yasal belgeler İspanyolca olarak mevcuttur.',
+    back_top: 'Başa dön', back_home: 'Ana sayfaya dön',
+    legal_notice: 'Yasal uyarı', contact_html: 'Bize bir şey söylemek ister misin?<br>Çekinme.',
+    view_snoozzy: 'Snoozzy’yi gör', snoozzy_alt: 'Uyuyan bir kediyle Snoozzy şişesi', docs_label_snoozzy: 'Snoozzy yasal bilgileri',
+    title_snoozzy: 'Snoozzy. Tek bir günü bile kaçırma!',
+    sd1t: 'Gizlilik politikası', sd1d: 'Hangi verilerin toplandığı, nerede saklandığı ve ne gibi haklara sahip olduğun',
+    sd2t: 'Şartlar ve koşullar', sd2d: 'Uygulamayı kullanma koşulları',
+    pg_toc: 'Bu sayfada'
+  },
+  'uk': {
+    name: 'Українська', short: 'UK', legal: 'uk',
+    meta_desc: 'Mada Apps — розробка мобільних застосунків. Творці Primrose AI.', lang_label: 'Мова',
+    nav_apps: 'Застосунки', nav_contact: 'Контакти',
+    stage_label: 'Наші застосунки', view_primrose: 'Переглянути Primrose AI', bottles_alt: 'Пляшки Primrose AI',
+    soon: 'НЕЗАБАРОМ', soon_aria: 'незабаром',
+    docs_label: 'Правова інформація про Primrose AI', docs_note: 'Правові документи доступні іспанською.',
+    back_top: 'Нагору', back_home: 'На початок',
+    legal_notice: 'Правова інформація', contact_html: 'Хочеш нам щось сказати?<br>Не соромся.',
+    view_snoozzy: 'Переглянути Snoozzy', snoozzy_alt: 'Пляшка Snoozzy зі сплячою кішкою', docs_label_snoozzy: 'Правова інформація про Snoozzy',
+    title_snoozzy: 'Snoozzy. Не пропусти жодного дня!',
+    sd1t: 'Політика конфіденційності', sd1d: 'Які дані збираються, де зберігаються і які в тебе є права',
+    sd2t: 'Умови використання', sd2d: 'Умови користування застосунком',
+    pg_toc: 'На цій сторінці'
+  },
+  'be': {
+    name: 'Беларуская', short: 'BE', legal: 'be',
+    meta_desc: 'Mada Apps — распрацоўка мабільных праграм. Стваральнікі Primrose AI.', lang_label: 'Мова',
+    nav_apps: 'Праграмы', nav_contact: 'Кантакты',
+    stage_label: 'Нашы праграмы', view_primrose: 'Паглядзець Primrose AI', bottles_alt: 'Бутэлькі Primrose AI',
+    soon: 'ХУТКА', soon_aria: 'хутка',
+    docs_label: 'Прававая інфармацыя пра Primrose AI', docs_note: 'Прававыя дакументы даступныя на іспанскай мове.',
+    back_top: 'Уверх', back_home: 'Да пачатку',
+    legal_notice: 'Прававая інфармацыя', contact_html: 'Хочаш нешта нам сказаць?<br>Не саромейся.',
+    view_snoozzy: 'Паглядзець Snoozzy', snoozzy_alt: 'Бутэлька Snoozzy са спячай кошкай', docs_label_snoozzy: 'Прававая інфармацыя пра Snoozzy',
+    title_snoozzy: 'Snoozzy. Не прапусці ніводнага дня!',
+    sd1t: 'Палітыка прыватнасці', sd1d: 'Якія даныя збіраюцца, дзе яны захоўваюцца і якія правы ты маеш',
+    sd2t: 'Умовы выкарыстання', sd2d: 'Умовы выкарыстання праграмы',
+    pg_toc: 'На гэтай старонцы'
+  },
+  'ru-RU': {
+    name: 'Русский', short: 'RU', legal: 'ru-ru',
+    meta_desc: 'Mada Apps — разработка мобильных приложений. Создатели Primrose AI.', lang_label: 'Язык',
+    nav_apps: 'Приложения', nav_contact: 'Контакты',
+    stage_label: 'Наши приложения', view_primrose: 'Посмотреть Primrose AI', bottles_alt: 'Бутылки Primrose AI',
+    soon: 'СКОРО', soon_aria: 'скоро',
+    docs_label: 'Правовая информация о Primrose AI', docs_note: 'Правовые документы доступны на испанском языке.',
+    back_top: 'Наверх', back_home: 'В начало',
+    legal_notice: 'Правовая информация', contact_html: 'Хочешь что-то нам сказать?<br>Не стесняйся.',
+    view_snoozzy: 'Посмотреть Snoozzy', snoozzy_alt: 'Бутылка Snoozzy со спящей кошкой', docs_label_snoozzy: 'Правовая информация о Snoozzy',
+    title_snoozzy: 'Snoozzy. Не упусти ни одного дня!',
+    sd1t: 'Политика конфиденциальности', sd1d: 'Какие данные собираются, где хранятся и какие у тебя есть права',
+    sd2t: 'Условия использования', sd2d: 'Условия использования приложения',
+    pg_toc: 'На этой странице'
+  },
+  /* === IDIOMAS NUEVOS (sin Primrose AI: el resto sale en inglés) === */
 };
+
+/* Variantes regionales: comparten los textos de su idioma base (también los de Primrose AI, que no tiene variantes).
+   Cambian el nombre, el código del selector, el lema (la app lo traduce aparte) y los documentos de Snoozzy. */
+(function(){
+  const v = (id, base, extra) => { window.I18N[id] = Object.assign({}, window.I18N[base], extra); };
+  v('es-419', 'es-ES', {name: 'Español (Latinoamérica)', short: 'ES-419', legal: '', title_snoozzy: 'Snoozzy. ¡No te pierdas ni un solo día!'});
+  v('en-GB', 'en-US', {name: 'English (UK)', short: 'EN-GB', legal: 'en-gb', title_snoozzy: 'Snoozzy. Don\'t miss a single day!'});
+  v('fr-CA', 'fr-FR', {name: 'Français (Canada)', short: 'FR-CA', legal: 'fr-ca', title_snoozzy: 'Snoozzy. Ne rate pas un seul jour!'});
+  v('pt-BR', 'pt-PT', {name: 'Português (Brasil)', short: 'PT-BR', legal: 'pt-br', title_snoozzy: 'Snoozzy. Não perca nem um dia!'});
+})();
+
+/* Orden del selector: castellano primero, después el de la app. */
+window.I18N_ORDER = ['es-ES', 'es-419', 'en-US', 'en-GB', 'pt-PT', 'pt-BR', 'fr-FR', 'fr-CA', 'de-DE', 'it-IT', 'nl-NL', 'ca', 'eu-ES', 'gl-ES', 'da-DK', 'sv-SE', 'no-NO', 'fi-FI', 'is-IS', 'et', 'lv', 'lt', 'pl-PL', 'cs-CZ', 'sk', 'hu-HU', 'ro', 'hr', 'sl', 'sr', 'mk-MK', 'sq', 'bg', 'el-GR', 'tr-TR', 'uk', 'be', 'ru-RU'];

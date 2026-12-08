@@ -116,6 +116,7 @@ const APPS = [
         titulo: 'Protección de datos',
         entradilla: 'Qué datos maneja Snoozzy, dónde se guardan y qué puedes hacer con ellos.',
         fuentes: [{ ts: 'PRIVACIDAD' }],
+        clave: 'privacidad', sd: 'sd1',
         indice: true,
       },
       {
@@ -123,6 +124,7 @@ const APPS = [
         titulo: 'Condiciones de uso',
         entradilla: 'Las condiciones que acepta quien usa la aplicación y contrata la suscripción.',
         fuentes: [{ ts: 'TERMINOS' }],
+        clave: 'terminos', sd: 'sd2',
         indice: true,
       },
     ],
@@ -268,13 +270,13 @@ function apartados(items, { destacar = [], asunto } = {}) {
  * móvil, pero desplegado empujaría el texto hacia abajo antes de empezar. Los
  * apartados de segundo nivel van sangrados, nada más: la lista es plana.
  */
-function indicePagina(titulos) {
+function indicePagina(titulos, etiqueta = 'En esta página') {
   const enlaces = titulos
     .map(({ nivel, texto, id }) => `    <li${nivel === 3 ? ' class="sub"' : ''}><a href="#${id}">${escapar(texto)}</a></li>`)
     .join('\n');
-  return `<nav class="contenido" aria-label="En esta página">
+  return `<nav class="contenido" aria-label="${escapar(etiqueta)}">
   <details>
-    <summary>En esta página</summary>
+    <summary>${escapar(etiqueta)}</summary>
     <ul>
 ${enlaces}
     </ul>
@@ -293,14 +295,14 @@ ${enlaces}
  * detecta un cambio de NIF o de domicilio, y sin las etiquetas, de modo que
  * retocar el html no mueve la fecha.
  */
-function fechaDe(salida, html, fechas) {
+function fechaDe(salida, html, fechas, idioma = 'es-ES') {
   const huella = createHash('sha256')
     .update(html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
     .digest('hex');
   if (fechas[salida]?.huella !== huella) {
     fechas[salida] = { huella, fecha: new Date().toISOString().slice(0, 10) };
   }
-  return new Date(`${fechas[salida].fecha}T12:00:00`).toLocaleDateString('es-ES', {
+  return new Date(`${fechas[salida].fecha}T12:00:00`).toLocaleDateString(idioma, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -315,10 +317,11 @@ function fechaDe(salida, html, fechas) {
  * El canonical y las metas de compartir llevan el dominio entero: quien lee esas
  * metas (WhatsApp, Telegram, Slack…) no resuelve rutas relativas.
  */
-function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, app }) {
+function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, app, salida, idioma = ES, alternas = [] }) {
   const esDeApp = Boolean(app);
+  const c = idioma.chrome;
   const otras = (app?.paginas ?? [])
-    .filter((p) => `${app.slug}/${p.salida}` !== ruta)
+    .filter((p) => p.salida !== salida)
     .map((p) => `        <li><a href="${p.salida}">${escapar(p.titulo)}</a></li>`)
     .join('\n');
   // Las páginas de una app llevan la imagen de esa app (si la tiene); las de la web, la de la web.
@@ -332,20 +335,20 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, ap
   const descripcion = escapar(entradilla);
   const nombre = `${escapar(titulo)} · ${marca}`;
   return `<!doctype html>
-<html lang="es">
+<html lang="${idioma.html}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Generado por _herramientas/generar-legales.mjs. No editar a mano. -->
 <title>${nombre}</title>
 <meta name="description" content="${descripcion}">
-<link rel="canonical" href="${SITIO}${ruta}">
+<link rel="canonical" href="${SITIO}${ruta}">${alternas.map(([h, r]) => `
+<link rel="alternate" hreflang="${h}" href="${SITIO}${r}">`).join('')}
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${raiz}assets/icono.png" type="image/png">
 <link rel="apple-touch-icon" href="${raiz}assets/icono.png">
 <meta property="og:site_name" content="Mada Apps">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
+<meta property="og:type" content="website">${idioma.og ? `\n<meta property="og:locale" content="${idioma.og}">` : ''}
 <meta property="og:title" content="${nombre}">
 <meta property="og:description" content="${descripcion}">
 <meta property="og:url" content="${SITIO}${ruta}">${metaImagen}
@@ -357,15 +360,15 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, ap
 <header class="cabecera">
   <a href="${raiz}index.html" class="logo">Mada Apps</a>
   <nav>
-    <a href="${raiz}index.html#aplicaciones" class="active">Aplicaciones</a>
-    <a href="${raiz}index.html#contacto">Contacto</a>
+    <a href="${raiz}index.html${idioma.q}#aplicaciones" class="active">${escapar(idioma.apps)}</a>
+    <a href="${raiz}index.html${idioma.q}#contacto">${escapar(idioma.contacto)}</a>
   </nav>
 </header>
 
 <div class="pagina">${
     esDeApp
       ? `
-  <a class="volver" href="${raiz}index.html#app/${app.slug}" aria-label="Volver a ${escapar(app.nombre)}">
+  <a class="volver" href="${raiz}index.html${idioma.q}#app/${app.slug}" aria-label="${escapar(c.volver.replace('{app}', app.nombre))}">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M46 24H3M19 8 3 24l16 16"/></svg>
     <span>${escapar(app.nombre)}</span>
   </a>`
@@ -381,19 +384,19 @@ ${cuerpo}
   <footer class="pie">${
     esDeApp
       ? `
-    <nav aria-label="Otros documentos de ${escapar(app.nombre)}">
-      <p class="pie-titulo">Más sobre ${escapar(app.nombre)}</p>
+    <nav aria-label="${escapar(c.otros.replace('{app}', app.nombre))}">
+      <p class="pie-titulo">${escapar(c.mas.replace('{app}', app.nombre))}</p>
       <ul>
 ${otras}
       </ul>
     </nav>`
       : ''
   }
-    <p>Responsable: ${escapar(responsable)} &middot; <a href="mailto:${contacto}">${contacto}</a></p>
-    <p>Última actualización: ${actualizado}</p>${
+    <p>${escapar(c.responsable)}: ${escapar(responsable)} &middot; <a href="mailto:${contacto}">${contacto}</a></p>
+    <p>${escapar(c.actualizado)}: ${actualizado}</p>${
       esDeApp
         ? `
-    <p><a href="${raiz}aviso-legal.html">Aviso legal</a></p>`
+    <p><a href="${raiz}aviso-legal.html" hreflang="es">${escapar(idioma.aviso)}</a></p>`
         : ''
     }
   </footer>
@@ -443,8 +446,8 @@ function comprobarTitularDeSnoozzy() {
 }
 
 function itemsDe(fuentes) {
-  return fuentes.flatMap(({ fichero, ts, titulo }) => {
-    const texto = (ts ? textoDeTs(ts) : readFileSync(fichero, 'utf8'))
+  return fuentes.flatMap(({ fichero, ts, titulo, texto: propio, origen }) => {
+    const texto = (ts ? textoDeTs(ts) : propio ?? readFileSync(fichero, 'utf8'))
       .replaceAll('{responsable}', responsable)
       .replaceAll('{contacto}', contacto)
       .replaceAll('{nif}', nif)
@@ -452,7 +455,7 @@ function itemsDe(fuentes) {
     // Un marcador nuevo en los textos que no se sustituya aquí saldría tal cual
     // en la página legal; mejor que la web no se genere.
     const suelto = texto.match(/\{[a-z]+\}/);
-    if (suelto) throw new Error(`${fichero ?? ts}: ${suelto[0]} sin sustituir`);
+    if (suelto) throw new Error(`${fichero ?? ts ?? origen}: ${suelto[0]} sin sustituir`);
     // Un fichero con título propio es un grupo (h2) y sus apartados cuelgan de
     // él (h3); sin título, los apartados son el primer nivel de la página.
     const nivel = titulo ? 3 : 2;
@@ -474,19 +477,128 @@ for (const { salida } of APPS[0].paginas) {
   }
 }
 
+// ---------------------------------------------------------------------------------------------
+// Idiomas. Los textos de la web (menú, títulos, enlaces) salen de assets/i18n.js; los de las páginas
+// (fecha, "Responsable"…) de contenido/paginas-legales.json; y los textos legales de Snoozzy, de los
+// `src/i18n/legal/<id>.json` de la app. Primrose AI y el aviso legal solo existen en castellano.
+// ---------------------------------------------------------------------------------------------
+// Sin `ES` definido más arriba, la plantilla no podría tener un idioma por defecto: se define aquí,
+// antes de generar nada.
+var ES;
+const GETUP_I18N = join(WEB, '..', '..', 'GetUp', 'src', 'i18n');
+const ventana = {};
+new Function('window', readFileSync(join(WEB, 'assets', 'i18n.js'), 'utf8'))(ventana);
+const I18N = ventana.I18N;
+const PAGINAS = JSON.parse(readFileSync(join(CONTENIDO, 'paginas-legales.json'), 'utf8'));
+
+function idiomaDe(id) {
+  const t = I18N[id];
+  const c = PAGINAS[id];
+  if (!t || !c) throw new Error(`Falta el idioma ${id} en assets/i18n.js o en paginas-legales.json`);
+  for (const k of ['actualizado', 'responsable', 'mas', 'volver', 'otros']) {
+    if (!c[k]) throw new Error(`paginas-legales.json: falta ${k} en ${id}`);
+  }
+  for (const k of ['nav_apps', 'nav_contact', 'legal_notice', 'pg_toc', 'sd1t', 'sd1d', 'sd2t', 'sd2d']) {
+    if (!t[k]) throw new Error(`assets/i18n.js: falta ${k} en ${id}`);
+  }
+  const [lengua, region] = id.split('-');
+  return {
+    id,
+    html: id === 'es-ES' ? 'es' : id,
+    og: region ? `${lengua}_${region}` : null,
+    q: id === 'es-ES' ? '' : `?lang=${id}`,
+    apps: t.nav_apps,
+    contacto: t.nav_contact,
+    aviso: t.legal_notice,
+    toc: t.pg_toc,
+    chrome: c,
+    t,
+  };
+}
+ES = idiomaDe('es-ES');
+
+// Los idiomas de la app y los de la web tienen que ser los mismos: un idioma sin textos legales
+// enviaría al lector a un enlace roto.
+const IDIOMAS_APP = [...readFileSync(join(GETUP_I18N, 'index.ts'), 'utf8').matchAll(/\{ id: '([^']+)', nombre: '[^']+' \}/g)].map((m) => m[1]);
+if (IDIOMAS_APP.length < 30) throw new Error('No se han podido leer los idiomas de src/i18n/index.ts');
+const enWeb = new Set(ventana.I18N_ORDER);
+for (const id of IDIOMAS_APP) {
+  if (!enWeb.has(id)) throw new Error(`La app tiene ${id} y la web no (assets/i18n.js)`);
+  // es-ES (raíz) y es-419 (usa los de España) no tienen carpeta propia.
+  const esperado = id === 'es-419' || id === 'es-ES' ? '' : id.toLowerCase();
+  if (I18N[id].legal !== esperado) throw new Error(`i18n.js: legal de ${id} es "${I18N[id].legal}", debería ser "${esperado}"`);
+}
+for (const id of enWeb) if (!IDIOMAS_APP.includes(id)) throw new Error(`La web tiene ${id} y la app no`);
+
+// es-419 no tiene textos legales propios: usa los de España, igual que la app.
+const IDIOMAS_LEGALES = IDIOMAS_APP.filter((id) => id !== 'es-419');
+const carpetaDe = (id) => (id === 'es-ES' ? '' : `${id.toLowerCase()}/`);
+const rutaSnoozzy = (id, salida) => `snoozzy/${carpetaDe(id)}${salida}`;
+const titularesDe = (texto) => (texto.match(/^# /gm) ?? []).length;
+
+/** Las variantes de una app: un idioma para Primrose AI (castellano), todos los de la app para Snoozzy. */
+function variantes(app) {
+  if (app.slug !== 'snoozzy') return [{ idioma: ES, carpeta: '', paginas: app.paginas }];
+  return IDIOMAS_LEGALES.map((id) => {
+    const idioma = idiomaDe(id);
+    if (id === 'es-ES') return { idioma, carpeta: '', paginas: app.paginas };
+    const json = JSON.parse(readFileSync(join(GETUP_I18N, 'legal', `${id}.json`), 'utf8'));
+    const paginas = app.paginas.map((p) => {
+      const texto = json[p.clave];
+      if (!texto?.trim()) throw new Error(`legal/${id}.json: falta ${p.clave}`);
+      const original = textoDeTs(p.fuentes[0].ts);
+      // Mismos apartados que el texto en castellano: si falta o sobra uno, la traducción está
+      // incompleta o es de otra versión del texto.
+      if (titularesDe(texto) !== titularesDe(original)) {
+        throw new Error(`legal/${id}.json (${p.clave}): ${titularesDe(texto)} apartados, el original tiene ${titularesDe(original)}`);
+      }
+      return {
+        ...p,
+        titulo: idioma.t[`${p.sd}t`],
+        entradilla: idioma.t[`${p.sd}d`],
+        fuentes: [{ texto, origen: `legal/${id}.json (${p.clave})` }],
+      };
+    });
+    return { idioma, carpeta: carpetaDe(id), paginas };
+  });
+}
+
+const rutas = ['', 'aviso-legal.html'];
+
 for (const app of APPS) {
   if (app.slug === 'snoozzy') comprobarTitularDeSnoozzy();
-  mkdirSync(join(WEB, app.slug), { recursive: true });
-  for (const p of app.paginas) {
-    const { html, titulos } = apartados(itemsDe(p.fuentes), p);
-    const cuerpo = (p.indice ? indicePagina(titulos) + '\n' : '') + html;
-    const ruta = `${app.slug}/${p.salida}`;
-    const actualizado = fechaDe(ruta, cuerpo, fechas);
-    writeFileSync(
-      join(WEB, ruta),
-      pagina({ ...p, ruta, raiz: '../', marca: `${app.nombre} · Mada Apps`, cuerpo, actualizado, app })
-    );
-    console.log('✓', ruta);
+  for (const { idioma, carpeta, paginas } of variantes(app)) {
+    mkdirSync(join(WEB, app.slug, carpeta), { recursive: true });
+    for (const p of paginas) {
+      const { html, titulos } = apartados(itemsDe(p.fuentes), p);
+      const cuerpo = (p.indice ? indicePagina(titulos, idioma.toc) + '\n' : '') + html;
+      const ruta = `${app.slug}/${carpeta}${p.salida}`;
+      const actualizado = fechaDe(ruta, cuerpo, fechas, idioma.id);
+      // Cada versión dice cuáles son las demás (y es-419 comparte la de España).
+      const alternas =
+        app.slug === 'snoozzy'
+          ? [
+              ...IDIOMAS_APP.map((id) => [id, rutaSnoozzy(id === 'es-419' ? 'es-ES' : id, p.salida)]),
+              ['x-default', rutaSnoozzy('es-ES', p.salida)],
+            ]
+          : [];
+      writeFileSync(
+        join(WEB, ruta),
+        pagina({
+          ...p,
+          ruta,
+          raiz: '../'.repeat(carpeta ? 2 : 1),
+          marca: `${app.nombre} · Mada Apps`,
+          cuerpo,
+          actualizado,
+          app: { ...app, paginas },
+          idioma,
+          alternas,
+        })
+      );
+      rutas.push(ruta);
+      console.log('✓', ruta);
+    }
   }
 }
 
@@ -506,5 +618,11 @@ writeFileSync(
   })
 );
 console.log('✓ aviso-legal.html');
+
+// El sitemap sale de las páginas generadas, para que no se quede corto cuando se añada un idioma.
+writeFileSync(
+  join(WEB, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `  <url><loc>${SITIO}${r}</loc></url>`).join('\n')}\n</urlset>\n`
+);
 
 writeFileSync(FECHAS, JSON.stringify(fechas, null, 2) + '\n');

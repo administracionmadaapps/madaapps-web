@@ -17,6 +17,15 @@ cada vez que cambie cualquiera de ellos, para que la app y la web digan lo mismo
 va también escrito en su `legal.ts`: si deja de coincidir con `strings.xml` de Primrose AI, el script
 no genera.
 
+**Idiomas.** Las páginas de Snoozzy salen en todos los idiomas de la app: `snoozzy/*.html` en castellano
+(de `legal.ts`) y `snoozzy/<id-en-minúsculas>/*.html` en el resto (de `GetUp/src/i18n/legal/<id>.json`).
+es-419 usa las de España, como la app. Primrose AI y el aviso legal solo existen en castellano. Los
+textos de menú y títulos salen de `assets/i18n.js`; los de las páginas ("Responsable", "Última
+actualización"…) de `_herramientas/contenido/paginas-legales.json`. El script no genera si la app y
+`i18n.js` tienen idiomas distintos, si falta un texto o si una traducción tiene otro número de
+apartados que el original. `sitemap.xml` también lo escribe el script. Las traducciones de la web
+(`i18n.js`, `paginas-legales.json`) no están revisadas por un nativo.
+
 La fecha de "Última actualización" solo se mueve si cambia el texto: `_herramientas/fechas-legales.json`
 guarda una huella de lo publicado. Va al repositorio; no se toca a mano salvo para corregir una fecha.
 

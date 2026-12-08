@@ -20,11 +20,299 @@
     "fecha": "2026-10-25"
   },
   "snoozzy/privacidad.html": {
-    "huella": "2e1bf5804b9be9543045208a8f76fc028d77e85c4830a99df2d892c92c749490",
-    "fecha": "2026-12-06"
+    "huella": "76803ec91f43dd5f052ccc05d0e6b004b77e77b86fb09ece8bc0f8a28a16e442",
+    "fecha": "2026-12-08"
   },
   "snoozzy/terminos.html": {
-    "huella": "466eaa310c67433eb8ba3fcd97ee9f92a2a476c8017444c2f413743c3fd3d394",
-    "fecha": "2026-12-06"
+    "huella": "8344eae84258343633a708aff2770e0ad93ae803c3e1c6845f09b9bc807ef643",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/en-us/privacidad.html": {
+    "huella": "e8365bc712ec28e460361658f0b90ba6f9ac5dae448f5e5247c8763e7d287d7d",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/en-us/terminos.html": {
+    "huella": "b7814093a1fa7734eaf9bd44e5d73dc0220703c461c98c8a1c75b02610d8770d",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/en-gb/privacidad.html": {
+    "huella": "f627c19d9355b6e765cea75a571c833671d4fb4bb26141183269528e988c5971",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/en-gb/terminos.html": {
+    "huella": "34fa830f7aa67dce481d1a46ff3ec898e37e83d4f84451f0dbe4911758ab4af7",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/pt-pt/privacidad.html": {
+    "huella": "55e6c48547d2232573994b5e8e25240ada37cb7d29659175c4d1c8d3d59cb97b",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/pt-pt/terminos.html": {
+    "huella": "873ed8b3ca3d820fd5a7477fa7266006ec64f775955bd28988460417ff48003c",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/pt-br/privacidad.html": {
+    "huella": "9e2e520510271efbcdda63bdb9b34c70bf86ce7df9236dfe9685cbfce9330327",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/pt-br/terminos.html": {
+    "huella": "a8988d6f7a55d47fbc4e91a324ffec3254e4f70fcc8e874ee72742d8b390afd5",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/fr-fr/privacidad.html": {
+    "huella": "b0c3d922fd398347addfa195385718ab3536c2a76b6f0727269bc3865a7f0f18",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/fr-fr/terminos.html": {
+    "huella": "7fcdaa4360a009f701b76c2d967b6e3bf4dba398ccea5d9f2f3f8fc750e0e72f",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/fr-ca/privacidad.html": {
+    "huella": "9d81d33a34f34f2225aba7391e0a0e077fcb1006b12cb47cdd628fb659a512bc",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/fr-ca/terminos.html": {
+    "huella": "bff16232f5f4614ab083c6e06fd446dd9a085c947a6878bf349e6790d9e11815",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/de-de/privacidad.html": {
+    "huella": "01d6975b607387cdf55bdd94480409cb2fa69019b7868f8406d78dc1807ffeea",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/de-de/terminos.html": {
+    "huella": "b0bf8dbdfa897920db86ef08fee54ae136eaca72587c8f9c043151f77922f64c",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/it-it/privacidad.html": {
+    "huella": "728359296d77ac103a93490baa06fa3e725c4fdc49a62bb78c5c0d3d90ce06c3",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/it-it/terminos.html": {
+    "huella": "4b67865cc35bed61a42d67ff1c1956e73d424a0568c6394535037bff23ebfd96",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/nl-nl/privacidad.html": {
+    "huella": "0b3b482dbfa5b34d75c12af39fb1caf6cb5edabe638a795c5f668744d24556c2",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/nl-nl/terminos.html": {
+    "huella": "e49ef11f5af1783f992d1d81ec97218fa5eb4777a906c63805c552fc79467542",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/ca/privacidad.html": {
+    "huella": "3f196d48a6311b315d0f142a1a4499ab65fdb65a2d964fd0de355fd6b4eb2c6e",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/ca/terminos.html": {
+    "huella": "be95b0364f711b8b546ac0efaeba3b13c39adc42e1dca5e4ab91bf67988ca145",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/eu-es/privacidad.html": {
+    "huella": "ff090cc051587aa4a96e3b4241f84a429c39f7fa7ff84cbb4d9c15d115d05df2",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/eu-es/terminos.html": {
+    "huella": "1b962af4c879cb93547bd366823648a38e9e71129965cfc804f85b871c32e900",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/gl-es/privacidad.html": {
+    "huella": "f21f7f65af33f84a28d9c5e7d360addd534b8796049296586ef92f491f1d4fc2",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/gl-es/terminos.html": {
+    "huella": "158a550b431442c1693c3767f3c689b27975db80bdba58ddd6c00a19be88bca5",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/da-dk/privacidad.html": {
+    "huella": "42838a627167fb8e666848256c21c0dd183df9dd0f6d1607a39ec4f17b3926ea",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/da-dk/terminos.html": {
+    "huella": "b922853469873b4a426715af7bf1324fbebc4863a72336cd4cae2721b9af9c59",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sv-se/privacidad.html": {
+    "huella": "45e5ca5842f018683803e42a545cfe3ddc9aa7d42ea851ad0fecd6fa23438209",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sv-se/terminos.html": {
+    "huella": "233e6530e2974b2411a90a841f09c827140a8fb0b75bf01d8dbf7cb7fbcef225",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/no-no/privacidad.html": {
+    "huella": "8ac8acad0de354cbcb7a1bd25c99d4c4fe7485154a1249e4df38e03d139f5f52",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/no-no/terminos.html": {
+    "huella": "9e4de6bbf4c90ef78bf721fbec1c14da799910e4c94f247e350e2473c04b8f9a",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/fi-fi/privacidad.html": {
+    "huella": "068694add0ed66c3e39274d818f71c0331f3a43e158f20bb38fdc45b8b80772c",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/fi-fi/terminos.html": {
+    "huella": "774a7a34d02451e927e9d2d8e8e4ccd2557c803ff405d3da1913b1067fcc8538",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/is-is/privacidad.html": {
+    "huella": "7ea3a3b8709462b93b6ae4899397033675ca7921a5cca7db9f72278394f42d38",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/is-is/terminos.html": {
+    "huella": "71f622d3802485a7abd09ae5093d17289e0d2593642895d58b56efaa0ab3994b",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/et/privacidad.html": {
+    "huella": "19da8fc345dacbeb5843dad05722ccf3c6d10485dda8922e7dc8fc14cf11f2be",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/et/terminos.html": {
+    "huella": "25af10cf5efadfb2704254bdaeef95185542c9cf8388a3e62a63765aac7e998e",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/lv/privacidad.html": {
+    "huella": "166c9cf3d5159fd8d53b706af5b76601443839c384fa7baa9ae16c7e075c5576",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/lv/terminos.html": {
+    "huella": "362569bc0cfbc4ed3b0038adc26ece1569aecfdf3e6e4bd1d48700441477c8c6",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/lt/privacidad.html": {
+    "huella": "b369174b0d085999b78670091369a1527b361228c58cbcd938c89735a9f6c1d5",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/lt/terminos.html": {
+    "huella": "dc5d7b5e820cc578a59a0189984c51c4cfeaa0df8f9399ed0404c8f01911549c",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/pl-pl/privacidad.html": {
+    "huella": "58e53f007f8731972df7cf6f57bdfea15c2c0c41326d55e107fab0eeed2ee8f0",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/pl-pl/terminos.html": {
+    "huella": "cf5206b71c1ec4dc85e7310c75c320fe292c3609169a5a9f19423044fefe4754",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/cs-cz/privacidad.html": {
+    "huella": "132802f96371d76a7dc2875d0e0d35ae1e5e4427f75a991d4c094962da2a5446",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/cs-cz/terminos.html": {
+    "huella": "3081d7a1d03984750facb65d86ea6b2965467654c0ca4ad10eef304585503ae1",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sk/privacidad.html": {
+    "huella": "5c36d9409e85243b1107d79741318910c520c01351c8d34f56d240aacfbe02b8",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sk/terminos.html": {
+    "huella": "4fd55654f7e01f13cdfc4cf721eb33a410d4cce8ecd44477663053dc3f14b7f6",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/hu-hu/privacidad.html": {
+    "huella": "97b37295605488979d7c6ed6ab62dbe525c5cc629fd188f7ff7997cd0af6e0da",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/hu-hu/terminos.html": {
+    "huella": "e6a6dbfbab85db604f656ebf58115936c47bab1b2cc4fb813a80574841fad135",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/ro/privacidad.html": {
+    "huella": "4c344e2fbe62e2852d6926b89ec36b32225265d2fdcc2e360896f4339962c064",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/ro/terminos.html": {
+    "huella": "0431dd7bc06fb6dce118ba6646a1d9e9be17ac3f481f2655ed1963162641580d",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/hr/privacidad.html": {
+    "huella": "cfd203cc4122411cf794b80d713c290a23e23889aa597cb44489ea1442f21666",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/hr/terminos.html": {
+    "huella": "79da376de3d36cecba68cd1bb768393399fa7e4e55473d3f23aba26ae7c115ff",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sl/privacidad.html": {
+    "huella": "17c736e16ae1aa4d01c52b7fa8a916e6fa58ca27c56fbbc1b2b33bcd94294e45",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sl/terminos.html": {
+    "huella": "8ca907352ff2d2a3e7d4018f26c1dd323251d9c16240853ebeee73972282278c",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sr/privacidad.html": {
+    "huella": "d8dab3133b5285f55f5201130bc761c18282266ff0e5bea1208f2f7b4040b42d",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sr/terminos.html": {
+    "huella": "e97603c6ebdfc53e1d8bf4dd1deb908f8c8897d6f9d1c4ead828ff4735e273c2",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/mk-mk/privacidad.html": {
+    "huella": "5a00fa5ecfecef8b9e8e7db7d6ce84c44ee382e6925449913683f1b19bc9ccb3",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/mk-mk/terminos.html": {
+    "huella": "0f5e59fe6229b44d30903b3f1e6136ac275083320636bf4813d0d964b6a5e658",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sq/privacidad.html": {
+    "huella": "f1da708a6b57ca42dd7ed59acf014b264444dd032dbdc85db8c47c1e35b1f556",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/sq/terminos.html": {
+    "huella": "902841de60f22d08e5b6e3187da7b37ddeb0befc4be3b281c1fbbe007a28d3c7",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/bg/privacidad.html": {
+    "huella": "da53c708ecf1041fe3a90782e78633785cc51f907e8c1cd0b7933469b2495793",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/bg/terminos.html": {
+    "huella": "1b8e5cfe7542fad1129ac6b78416f606e7006cb8b1fbd1a0a22bca17cec8996c",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/el-gr/privacidad.html": {
+    "huella": "7574928b01c33445579e2bb87662a7b602bd37f7a8c7a5cea0b25df98abeecf9",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/el-gr/terminos.html": {
+    "huella": "f3f37ae39dfd09b31f351225f77abb131a1a43ebfce1b61e376f2dc82caa8498",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/tr-tr/privacidad.html": {
+    "huella": "6b3ff1a7a488dec2d0c180fdbd57e00a38ff6350136dbed3f227c3c9ab9d8cec",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/tr-tr/terminos.html": {
+    "huella": "fb4a190ae0ed504b63a913dbea4db39e0779869e161b2caee861156c8b56d654",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/uk/privacidad.html": {
+    "huella": "37c4a3e2fd28dd3d150c3c26c0424bed7d0da8d9a2e7c7ce4d4ebd401072da09",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/uk/terminos.html": {
+    "huella": "262ca25d03299ab51ad0937da7b9550d9be5e1459195356dff30d6efeba8575b",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/be/privacidad.html": {
+    "huella": "bdcff1316010c7bc38be8efcfdf51a2c1d6454c5501bc7348a52c738aed2d17f",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/be/terminos.html": {
+    "huella": "69a76925ed2d7fed10b368900a7a127d8b663befdb61f51988531dcd8bab0928",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/ru-ru/privacidad.html": {
+    "huella": "c8719aa3c339113a8919727aa7059e345b09393e7b118170f4a475423b00a961",
+    "fecha": "2026-12-08"
+  },
+  "snoozzy/ru-ru/terminos.html": {
+    "huella": "39b7b1c1a02a89b5ead4f5181fbf0c9a14ff615716a65dd0693595cfb595729c",
+    "fecha": "2026-12-08"
   }
 }
