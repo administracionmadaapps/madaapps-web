@@ -317,7 +317,7 @@ function fechaDe(salida, html, fechas, idioma = 'es-ES') {
  * El canonical y las metas de compartir llevan el dominio entero: quien lee esas
  * metas (WhatsApp, Telegram, Slack…) no resuelve rutas relativas.
  */
-function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, app, salida, idioma = ES, alternas = [] }) {
+function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, app, salida, idioma = ES, alternas = [], selector = [] }) {
   const esDeApp = Boolean(app);
   const c = idioma.chrome;
   const otras = (app?.paginas ?? [])
@@ -361,7 +361,20 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, ap
   <a href="${raiz}index.html" class="logo">Mada Apps</a>
   <nav>
     <a href="${raiz}index.html${idioma.q}#aplicaciones" class="active">${escapar(idioma.apps)}</a>
-    <a href="${raiz}index.html${idioma.q}#contacto">${escapar(idioma.contacto)}</a>
+    <a href="${raiz}index.html${idioma.q}#contacto">${escapar(idioma.contacto)}</a>${
+      selector.length > 1
+        ? `
+    <label class="lang" title="${escapar(idioma.t.lang_label)}">
+      <span class="lang-code" aria-hidden="true">${escapar(idioma.t.short)}</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4"/></svg>
+      <select aria-label="${escapar(idioma.t.lang_label)}">
+${selector
+        .map((o) => `        <option value="${o.id}" data-href="${o.href}" data-short="${escapar(o.short)}"${o.id === idioma.id ? ' selected' : ''}>${escapar(o.nombre)}</option>`)
+        .join('\n')}
+      </select>
+    </label>`
+        : ''
+    }
   </nav>
 </header>
 
@@ -407,7 +420,24 @@ ${otras}
 </button>
 <script>
   document.querySelector('.arriba').addEventListener('click', () =>
-    scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+    scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));${
+    selector.length > 1
+      ? `
+  (function () {
+    const sel = document.querySelector('.lang select'), code = document.querySelector('.lang-code');
+    // es-419 comparte las páginas de España: si es el idioma guardado, se muestra como tal.
+    try {
+      const guardado = localStorage.getItem('lang');
+      if (guardado === 'es-419' && sel.value === 'es-ES') sel.value = 'es-419';
+    } catch (e) {}
+    code.textContent = sel.selectedOptions[0].dataset.short;
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('lang', sel.value); } catch (e) {}
+      location.href = sel.selectedOptions[0].dataset.href;
+    });
+  })();`
+      : ''
+  }
 </script>
 
 </body>
@@ -582,10 +612,23 @@ for (const app of APPS) {
               ['x-default', rutaSnoozzy('es-ES', p.salida)],
             ]
           : [];
+      // Solo los idiomas en los que existe esta página (es-419 lleva a la de España). Primrose AI y el
+      // aviso legal solo están en castellano: sin selector.
+      const selector =
+        app.slug === 'snoozzy'
+          ? IDIOMAS_APP.map((id) => ({
+              id,
+              nombre: I18N[id].name,
+              short: I18N[id].short,
+              // Relativo a la carpeta de esta página: desde una carpeta de idioma se sube una.
+              href: (carpeta ? '../' : '') + carpetaDe(id === 'es-419' ? 'es-ES' : id) + p.salida,
+            }))
+          : [];
       writeFileSync(
         join(WEB, ruta),
         pagina({
           ...p,
+          selector,
           ruta,
           raiz: '../'.repeat(carpeta ? 2 : 1),
           marca: `${app.nombre} · Mada Apps`,

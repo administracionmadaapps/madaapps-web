@@ -65,6 +65,50 @@
   <nav>
     <a href="../../index.html?lang=el-GR#aplicaciones" class="active">Εφαρμογές</a>
     <a href="../../index.html?lang=el-GR#contacto">Επικοινωνία</a>
+    <label class="lang" title="Γλώσσα">
+      <span class="lang-code" aria-hidden="true">EL</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4"/></svg>
+      <select aria-label="Γλώσσα">
+        <option value="en-US" data-href="../en-us/privacidad.html" data-short="EN">English (US)</option>
+        <option value="en-GB" data-href="../en-gb/privacidad.html" data-short="EN-GB">English (UK)</option>
+        <option value="es-ES" data-href="../privacidad.html" data-short="ES">Español (España)</option>
+        <option value="es-419" data-href="../privacidad.html" data-short="ES-419">Español (Latinoamérica)</option>
+        <option value="pt-PT" data-href="../pt-pt/privacidad.html" data-short="PT">Português (Portugal)</option>
+        <option value="pt-BR" data-href="../pt-br/privacidad.html" data-short="PT-BR">Português (Brasil)</option>
+        <option value="fr-FR" data-href="../fr-fr/privacidad.html" data-short="FR">Français</option>
+        <option value="fr-CA" data-href="../fr-ca/privacidad.html" data-short="FR-CA">Français (Canada)</option>
+        <option value="de-DE" data-href="../de-de/privacidad.html" data-short="DE">Deutsch</option>
+        <option value="it-IT" data-href="../it-it/privacidad.html" data-short="IT">Italiano</option>
+        <option value="nl-NL" data-href="../nl-nl/privacidad.html" data-short="NL">Nederlands</option>
+        <option value="ca" data-href="../ca/privacidad.html" data-short="CA">Català</option>
+        <option value="eu-ES" data-href="../eu-es/privacidad.html" data-short="EU">Euskara</option>
+        <option value="gl-ES" data-href="../gl-es/privacidad.html" data-short="GL">Galego</option>
+        <option value="da-DK" data-href="../da-dk/privacidad.html" data-short="DA">Dansk</option>
+        <option value="sv-SE" data-href="../sv-se/privacidad.html" data-short="SV">Svenska</option>
+        <option value="no-NO" data-href="../no-no/privacidad.html" data-short="NO">Norsk</option>
+        <option value="fi-FI" data-href="../fi-fi/privacidad.html" data-short="FI">Suomi</option>
+        <option value="is-IS" data-href="../is-is/privacidad.html" data-short="IS">Íslenska</option>
+        <option value="et" data-href="../et/privacidad.html" data-short="ET">Eesti</option>
+        <option value="lv" data-href="../lv/privacidad.html" data-short="LV">Latviešu</option>
+        <option value="lt" data-href="../lt/privacidad.html" data-short="LT">Lietuvių</option>
+        <option value="pl-PL" data-href="../pl-pl/privacidad.html" data-short="PL">Polski</option>
+        <option value="cs-CZ" data-href="../cs-cz/privacidad.html" data-short="CS">Čeština</option>
+        <option value="sk" data-href="../sk/privacidad.html" data-short="SK">Slovenčina</option>
+        <option value="hu-HU" data-href="../hu-hu/privacidad.html" data-short="HU">Magyar</option>
+        <option value="ro" data-href="../ro/privacidad.html" data-short="RO">Română</option>
+        <option value="hr" data-href="../hr/privacidad.html" data-short="HR">Hrvatski</option>
+        <option value="sl" data-href="../sl/privacidad.html" data-short="SL">Slovenščina</option>
+        <option value="sr" data-href="../sr/privacidad.html" data-short="SR">Српски</option>
+        <option value="mk-MK" data-href="../mk-mk/privacidad.html" data-short="MK">Македонски</option>
+        <option value="sq" data-href="../sq/privacidad.html" data-short="SQ">Shqip</option>
+        <option value="bg" data-href="../bg/privacidad.html" data-short="BG">Български</option>
+        <option value="el-GR" data-href="../el-gr/privacidad.html" data-short="EL" selected>Ελληνικά</option>
+        <option value="tr-TR" data-href="../tr-tr/privacidad.html" data-short="TR">Türkçe</option>
+        <option value="uk" data-href="../uk/privacidad.html" data-short="UK">Українська</option>
+        <option value="be" data-href="../be/privacidad.html" data-short="BE">Беларуская</option>
+        <option value="ru-RU" data-href="../ru-ru/privacidad.html" data-short="RU">Русский</option>
+      </select>
+    </label>
   </nav>
 </header>
 
@@ -163,6 +207,19 @@
 <script>
   document.querySelector('.arriba').addEventListener('click', () =>
     scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+  (function () {
+    const sel = document.querySelector('.lang select'), code = document.querySelector('.lang-code');
+    // es-419 comparte las páginas de España: si es el idioma guardado, se muestra como tal.
+    try {
+      const guardado = localStorage.getItem('lang');
+      if (guardado === 'es-419' && sel.value === 'es-ES') sel.value = 'es-419';
+    } catch (e) {}
+    code.textContent = sel.selectedOptions[0].dataset.short;
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('lang', sel.value); } catch (e) {}
+      location.href = sel.selectedOptions[0].dataset.href;
+    });
+  })();
 </script>
 
 </body>
