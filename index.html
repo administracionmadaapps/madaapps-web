@@ -141,13 +141,13 @@
   .app-primrose{--pl:40px;--pr:40px;position:relative;overflow-x:clip;padding:120px var(--pr) 160px var(--pl);
     background:linear-gradient(to bottom,#fff 0,#fff 60px,#dfe9e1 240px,#4f7a5f 520px,#1d4a31 760px,var(--green-deep) 1000px,var(--green-deep) 100%)}
 
-  /* Snoozzy: de blanco (continúa el suelo) a azul marino. Sin capturas todavía, así que el degradado es corto:
-     el azul llega pronto para que los documentos, en blanco, se lean desde la primera fila. */
+  /* Snoozzy: de blanco (continúa el suelo) a azul marino. Las capturas llevan su titular dentro (son las de la ficha de la tienda), sin pie. */
   .app-snoozzy{--pl:40px;--pr:40px;--blue-ink:#122251;--blue-deep:#0F1E4A;position:relative;overflow-x:clip;
     min-height:100vh;min-height:100svh;padding:120px var(--pr) 160px var(--pl);
     background:linear-gradient(to bottom,#fff 0,#fff 50px,#cbd6ee 150px,#4f6bb3 270px,#27408a 400px,var(--blue-deep) 600px,var(--blue-deep) 100%)}
   .app-snoozzy h2{color:var(--blue-ink);margin-bottom:72px;text-wrap:balance}
-  .app-snoozzy .docs{grid-column:1 / span 2}
+  .app-snoozzy .docs{grid-column:3;align-self:end}
+  .app-snoozzy .shot .frame{background:var(--blue-deep)}
 
   /* ---- Galería: mosaico de 3 columnas en pantallas grandes; la 7ª captura queda
           en la 1ª columna y los documentos legales ocupan las otras dos ---- */
@@ -349,10 +349,37 @@
       </div>
     </article>
 
-    <!-- Snoozzy: de momento solo los documentos legales (sin capturas). Los textos salen de _herramientas/generar-legales.mjs -->
+    <!-- Snoozzy: capturas de la ficha (assets/snoozzy/es y /en) y documentos legales, que salen de _herramientas/generar-legales.mjs -->
     <article class="app-detail app-snoozzy" data-app="snoozzy" id="app-snoozzy">
       <h2 data-i18n="title_snoozzy">Snoozzy. ¡No te pierdas ni un solo día!</h2>
       <div class="gallery">
+      <ul class="shots" aria-label="Capturas de Snoozzy" data-sz-label>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="1-inicio" src="assets/snoozzy/es/1-inicio-720.webp" srcset="assets/snoozzy/es/1-inicio-400.webp 400w, assets/snoozzy/es/1-inicio-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 1"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="2-sonando" src="assets/snoozzy/es/2-sonando-720.webp" srcset="assets/snoozzy/es/2-sonando-400.webp 400w, assets/snoozzy/es/2-sonando-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 2"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="3-ejercicio" src="assets/snoozzy/es/3-ejercicio-720.webp" srcset="assets/snoozzy/es/3-ejercicio-400.webp 400w, assets/snoozzy/es/3-ejercicio-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 3"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="4-actividades" src="assets/snoozzy/es/4-actividades-720.webp" srcset="assets/snoozzy/es/4-actividades-400.webp 400w, assets/snoozzy/es/4-actividades-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 4"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="5-foto" src="assets/snoozzy/es/5-foto-720.webp" srcset="assets/snoozzy/es/5-foto-400.webp 400w, assets/snoozzy/es/5-foto-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 5"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="6-calculo" src="assets/snoozzy/es/6-calculo-720.webp" srcset="assets/snoozzy/es/6-calculo-400.webp 400w, assets/snoozzy/es/6-calculo-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 6"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="7-sonidos" src="assets/snoozzy/es/7-sonidos-720.webp" srcset="assets/snoozzy/es/7-sonidos-400.webp 400w, assets/snoozzy/es/7-sonidos-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 7"></div>
+        </figure></li>
+        <li class="shot"><figure>
+          <div class="frame"><img data-sz="8-ajustes" src="assets/snoozzy/es/8-ajustes-720.webp" srcset="assets/snoozzy/es/8-ajustes-400.webp 400w, assets/snoozzy/es/8-ajustes-720.webp 720w" sizes="(max-width:640px) 70vw, (max-width:900px) 40vw, 328px" width="720" height="1280" loading="lazy" decoding="async" alt="Captura de Snoozzy 8"></div>
+        </figure></li>
+      </ul>
+      <div class="shots-dots" aria-hidden="true"></div>
       <nav class="docs" aria-label="Información legal de Snoozzy" data-i18n-aria="docs_label_snoozzy">
         <ul>
           <li><a href="snoozzy/privacidad.html" hreflang="es" data-legal="privacidad"><strong data-i18n="sd1t">Protección de datos</strong><span data-i18n="sd1d">Qué datos se recogen, dónde se guardan y qué derechos tienes</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
@@ -435,28 +462,30 @@
   });
 
   /* ---------- Carrusel de capturas (≤900px): puntos que siguen el desplazamiento ---------- */
-  const list = document.querySelector('.shots');
-  const items = Array.from(list.querySelectorAll('.shot'));
-  const dotsBox = document.querySelector('.shots-dots');
-  const dots = items.map((li, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.tabIndex = -1;
-    b.addEventListener('click', () => list.scrollTo({left: li.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).scrollPaddingLeft || 0), behavior: scrollBehavior()}));
-    dotsBox.appendChild(b);
-    return b;
+  document.querySelectorAll('.app-detail').forEach(panel => {
+    const list = panel.querySelector('.shots');
+    const items = Array.from(list.querySelectorAll('.shot'));
+    const dotsBox = panel.querySelector('.shots-dots');
+    const dots = items.map((li, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.tabIndex = -1;
+      b.addEventListener('click', () => list.scrollTo({left: li.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).scrollPaddingLeft || 0), behavior: scrollBehavior()}));
+      dotsBox.appendChild(b);
+      return b;
+    });
+    const markDot = () => {
+      const x = list.scrollLeft;
+      let best = 0, dist = Infinity;
+      items.forEach((li, i) => { const d = Math.abs(li.offsetLeft - list.offsetLeft - x - parseFloat(getComputedStyle(list).scrollPaddingLeft || 0)); if(d < dist){ dist = d; best = i; } });
+      if(list.scrollLeft + list.clientWidth >= list.scrollWidth - 2) best = items.length - 1;   // al final del todo
+      dots.forEach((b, i) => b.setAttribute('aria-current', i === best ? 'true' : 'false'));
+    };
+    list.addEventListener('scroll', () => requestAnimationFrame(markDot), {passive:true});
+    addEventListener('resize', markDot);
+    details.addEventListener('shown', () => requestAnimationFrame(markDot));
+    markDot();
   });
-  const markDot = () => {
-    const x = list.scrollLeft;
-    let best = 0, dist = Infinity;
-    items.forEach((li, i) => { const d = Math.abs(li.offsetLeft - list.offsetLeft - x - parseFloat(getComputedStyle(list).scrollPaddingLeft || 0)); if(d < dist){ dist = d; best = i; } });
-    if(list.scrollLeft + list.clientWidth >= list.scrollWidth - 2) best = items.length - 1;   // al final del todo
-    dots.forEach((b, i) => b.setAttribute('aria-current', i === best ? 'true' : 'false'));
-  };
-  list.addEventListener('scroll', () => requestAnimationFrame(markDot), {passive:true});
-  addEventListener('resize', markDot);
-  details.addEventListener('shown', () => requestAnimationFrame(markDot));
-  markDot();
 
   /* ---------- Idioma ---------- */
   const LANGS = window.I18N;
@@ -511,6 +540,15 @@
       img.src = `${dir}${n}-720.webp`;
       img.alt = t.shot_alt.replace('{n}', i + 1);
     });
+    /* Capturas de Snoozzy: solo hay en castellano y en inglés. Castellano para español, catalán, gallego y euskera; inglés para el resto. */
+    const dirS = 'assets/snoozzy/' + (/^(es|ca|eu|gl)(-|$)/.test(code) ? 'es' : 'en') + '/';
+    document.querySelectorAll('img[data-sz]').forEach((img, i) => {
+      const n = img.dataset.sz;
+      img.srcset = `${dirS}${n}-400.webp 400w, ${dirS}${n}-720.webp 720w`;
+      img.src = `${dirS}${n}-720.webp`;
+      img.alt = t.shot_alt.replace('Primrose AI', 'Snoozzy').replace('{n}', i + 1);
+    });
+    document.querySelector('[data-sz-label]').setAttribute('aria-label', t.shots_label.replace('Primrose AI', 'Snoozzy'));
     /* Documentos de Snoozzy: la versión de cada idioma; en castellano si el idioma no tiene (el español, por ahora) */
     document.querySelectorAll('a[data-legal]').forEach(a => {
       a.href = 'snoozzy/' + (t.legal ? t.legal + '/' : '') + a.dataset.legal + '.html';
