@@ -101,8 +101,8 @@
      ========================================================= */
   .stage{position:relative;height:100vh;height:100svh;overflow:hidden;
     --gap:4vw;
-    /* altura base: cabe en alto y, con las 4 en fila, también en ancho (2.2 = suma de --ar × --k) */
-    --bh:min(64vh, 640px, calc((100vw - 80px - 3 * var(--gap)) / 2.2));
+    /* altura base: cabe en alto y, con las 4 en fila, también en ancho (2.3 = suma de --ar × --k, con margen) */
+    --bh:min(64vh, 640px, calc((100vw - 80px - 3 * var(--gap)) / 2.3));
     background:linear-gradient(to bottom,var(--wall) 0,var(--wall) var(--horizon),var(--floor) var(--horizon),#fff 100%);
     display:flex;justify-content:center;align-items:flex-end;gap:var(--gap);padding-bottom:13vh}
   /* Cada botella: --ar = ancho/alto de la imagen; --k = alto/1100 (misma escala para todas) */
@@ -276,23 +276,23 @@
 <main id="aplicaciones" class="view">
   <section class="stage" aria-label="Nuestras aplicaciones" data-i18n-aria="stage_label">
     <!-- Para añadir una app: duplicar un bloque y ajustar data-app, imágenes, --ar (ancho/alto de la imagen) y --k (alto/1100) -->
-    <div class="product soon" style="--ar:574/1069;--k:.972;--sx:48%;--sy:60%" role="img" aria-label="Primrose Birds: próximamente" data-soon="Primrose Birds">
-      <img class="bottles" src="assets/botella-primrose-birds.webp" alt="" width="574" height="1069">
-      <img class="reflection" src="assets/botella-primrose-birds-reflejo.webp" alt="" width="574" height="308" loading="lazy">
+    <div class="product soon" style="--ar:582/1090;--k:.991;--sx:48%;--sy:60%" role="img" aria-label="Primrose Birds: próximamente" data-soon="Primrose Birds">
+      <img class="bottles" src="assets/botella-primrose-birds.webp" alt="" width="582" height="1090">
+      <img class="reflection" src="assets/botella-primrose-birds-reflejo.webp" alt="" width="582" height="308" loading="lazy">
       <span class="stamp" data-i18n="soon">PRÓXIMAMENTE</span>
     </div>
-    <button class="product" data-app="primrose-ai" style="--ar:549/1083;--k:.985" aria-label="Ver Primrose AI" data-i18n-aria="view_primrose">
-      <img class="bottles" src="assets/botella-primrose-ai.webp" alt="Botellas de Primrose AI" data-i18n-alt="bottles_alt" width="549" height="1083">
-      <img class="reflection" src="assets/botella-primrose-ai-reflejo.webp" alt="" width="549" height="308">
+    <button class="product" data-app="primrose-ai" style="--ar:546/1095;--k:.995" aria-label="Ver Primrose AI" data-i18n-aria="view_primrose">
+      <img class="bottles" src="assets/botella-primrose-ai.webp" alt="Botellas de Primrose AI" data-i18n-alt="bottles_alt" width="546" height="1095">
+      <img class="reflection" src="assets/botella-primrose-ai-reflejo.webp" alt="" width="546" height="308">
     </button>
-    <div class="product soon" style="--ar:544/1090;--k:.991;--sx:45%;--sy:60%" role="img" aria-label="Primrose Bugs: próximamente" data-soon="Primrose Bugs">
-      <img class="bottles" src="assets/botella-primrose-bugs.webp" alt="" width="544" height="1090">
-      <img class="reflection" src="assets/botella-primrose-bugs-reflejo.webp" alt="" width="544" height="308" loading="lazy">
+    <div class="product soon" style="--ar:567/1095;--k:.995;--sx:45%;--sy:60%" role="img" aria-label="Primrose Bugs: próximamente" data-soon="Primrose Bugs">
+      <img class="bottles" src="assets/botella-primrose-bugs.webp" alt="" width="567" height="1095">
+      <img class="reflection" src="assets/botella-primrose-bugs-reflejo.webp" alt="" width="567" height="308" loading="lazy">
       <span class="stamp" data-i18n="soon">PRÓXIMAMENTE</span>
     </div>
-    <button class="product" data-app="snoozzy" style="--ar:652/1093;--k:.982" aria-label="Ver Snoozzy" data-i18n-aria="view_snoozzy">
-      <img class="bottles" src="assets/botella-snoozzy.webp" alt="Botella de Snoozzy con un gato dormido" data-i18n-alt="snoozzy_alt" width="652" height="1093">
-      <img class="reflection" src="assets/botella-snoozzy-reflejo.webp" alt="" width="652" height="308">
+    <button class="product" data-app="snoozzy" style="--ar:739/1085;--k:.986" aria-label="Ver Snoozzy" data-i18n-aria="view_snoozzy">
+      <img class="bottles" src="assets/botella-snoozzy.webp" alt="Botella de Snoozzy con un gato dormido" data-i18n-alt="snoozzy_alt" width="739" height="1085">
+      <img class="reflection" src="assets/botella-snoozzy-reflejo.webp" alt="" width="739" height="308">
     </button>
     <span class="scroll-hint" id="scrollHint" aria-hidden="true">↓</span>
   </section>
