@@ -335,9 +335,9 @@
       <nav class="docs" aria-label="Información legal de Primrose AI" data-i18n-aria="docs_label">
         <ul>
           <li><a href="primrose-ai/privacidad.html" hreflang="es"><strong data-i18n="d1t">Protección de datos</strong><span data-i18n="d1d">Qué datos se recogen, dónde se guardan y qué derechos tienes</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
-          <li><a href="primrose-ai/terminos.html" hreflang="es"><strong data-i18n="d2t">Condiciones de uso</strong><span data-i18n="d2d">Las condiciones para utilizar la aplicación</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
-          <li><a href="primrose-ai/ia.html" hreflang="es"><strong data-i18n="d3t">Uso de inteligencia artificial</strong><span data-i18n="d3d">Qué información se envía al modelo de IA y cuáles son los límites de sus respuestas</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
-          <li><a href="primrose-ai/borrar-datos.html" hreflang="es"><strong data-i18n="d4t">Eliminar tus datos</strong><span data-i18n="d4d">Cómo borrar tu cuenta, con la aplicación o sin ella</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+          <li><a href="primrose-ai/terminos.html" hreflang="es" data-legal-pr="terminos"><strong data-i18n="d2t">Condiciones de uso</strong><span data-i18n="d2d">Las condiciones para utilizar la aplicación</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+          <li><a href="primrose-ai/ia.html" hreflang="es" data-legal-pr="ia"><strong data-i18n="d3t">Uso de inteligencia artificial</strong><span data-i18n="d3d">Qué información se envía al modelo de IA y cuáles son los límites de sus respuestas</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
+          <li><a href="primrose-ai/borrar-datos.html" hreflang="es" data-legal-pr="borrar-datos"><strong data-i18n="d4t">Eliminar tus datos</strong><span data-i18n="d4d">Cómo borrar tu cuenta, con la aplicación o sin ella</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h43M29 8l16 16-16 16"/></svg></a></li>
         </ul>
         <p class="docs-note" data-i18n="docs_note"></p>
       </nav>
@@ -553,6 +553,11 @@
     document.querySelectorAll('a[data-legal]').forEach(a => {
       a.href = 'snoozzy/' + (t.legal ? t.legal + '/' : '') + a.dataset.legal + '.html';
       a.hreflang = t.legal ? code : 'es';
+    });
+    /* Documentos de Primrose AI: condiciones, uso de IA y borrado de datos en cada idioma; la protección de datos solo está en castellano */
+    document.querySelectorAll('a[data-legal-pr]').forEach(a => {
+      a.href = 'primrose-ai/' + (t.legal_pr ? t.legal_pr + '/' : '') + a.dataset.legalPr + '.html';
+      a.hreflang = t.legal_pr ? code : 'es';
     });
     document.querySelector('.lang-code').textContent = t.short;
     select.value = code;

@@ -11,7 +11,7 @@ público porque Pages gratis lo exige: no subir nada que no pueda ser público.
 node _herramientas/generar-legales.mjs
 ```
 
-Lee `res/raw/legal_*.txt` y `strings.xml` de Primrose AI (`../../MyGardenAI/MyGarden`), `src/legal.ts` de
+Lee `res/raw/legal_*.txt`, `res/raw-xx` y `strings.xml` de Primrose AI (`../../MyGardenAI/MyGarden`), `src/legal.ts` de
 Snoozzy (`../../GetUp`, el nombre antiguo de su carpeta) y `_herramientas/contenido/`. Hay que ejecutarlo
 cada vez que cambie cualquiera de ellos, para que la app y la web digan lo mismo. El titular de Snoozzy
 va también escrito en su `legal.ts`: si deja de coincidir con `strings.xml` de Primrose AI, el script
@@ -19,7 +19,13 @@ no genera.
 
 **Idiomas.** Las páginas de Snoozzy salen en todos los idiomas de la app: `snoozzy/*.html` en castellano
 (de `legal.ts`) y `snoozzy/<id-en-minúsculas>/*.html` en el resto (de `GetUp/src/i18n/legal/<id>.json`).
-es-419 usa las de España, como la app. Primrose AI y el aviso legal solo existen en castellano. Los
+es-419 usa las de España, como la app. Primrose AI tiene en todos los idiomas las condiciones de uso, el
+uso de IA y "Eliminar tus datos" (`primrose-ai/<carpeta>/*.html`, la carpeta es `legal_pr` de `i18n.js`;
+en-GB, fr-CA y pt-BR comparten la de en-US, fr-FR y pt-PT): las dos primeras salen de `res/raw-xx` de la app
+y la tercera de `docs/traducciones/libro.json` (hoja de cada idioma, filas `borrar_datos:*`; el script
+comprueba que su castellano coincide con `contenido/primrose-borrar-datos.txt`). Los títulos de sección
+salen de `values-xx/strings.xml`. La protección de datos de Primrose AI y el aviso legal siguen solo en
+castellano (cuando exista la traducción de la protección de datos habrá que añadirla al script). Los
 textos de menú y títulos salen de `assets/i18n.js`; los de las páginas ("Responsable", "Última
 actualización"…) de `_herramientas/contenido/paginas-legales.json`. El script no genera si la app y
 `i18n.js` tienen idiomas distintos, si falta un texto o si una traducción tiene otro número de

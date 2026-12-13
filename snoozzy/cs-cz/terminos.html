@@ -222,10 +222,12 @@
     scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
   (function () {
     const sel = document.querySelector('.lang select'), code = document.querySelector('.lang-code');
-    // es-419 comparte las páginas de España: si es el idioma guardado, se muestra como tal.
+    // Las variantes (es-419, en-GB, fr-CA, pt-BR…) pueden compartir página con su idioma principal:
+    // si el idioma guardado es una de ellas y lleva a esta misma página, se muestra como tal.
     try {
       const guardado = localStorage.getItem('lang');
-      if (guardado === 'es-419' && sel.value === 'es-ES') sel.value = 'es-419';
+      const o = guardado && Array.from(sel.options).find((x) => x.value === guardado);
+      if (o && o.dataset.href === sel.selectedOptions[0].dataset.href) sel.value = guardado;
     } catch (e) {}
     code.textContent = sel.selectedOptions[0].dataset.short;
     sel.addEventListener('change', () => {

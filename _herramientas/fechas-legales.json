@@ -314,5 +314,401 @@
   "snoozzy/ru-ru/terminos.html": {
     "huella": "39b7b1c1a02a89b5ead4f5181fbf0c9a14ff615716a65dd0693595cfb595729c",
     "fecha": "2026-12-08"
+  },
+  "primrose-ai/en-us/terminos.html": {
+    "huella": "365013205414a3d684a1020747e8548287a45d31553f238ef7f03b8c1496ce08",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/en-us/ia.html": {
+    "huella": "45bfb2a4009ebdd003d0220b426046dd577dea31c7c7092a03f21d4c311b3536",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/en-us/borrar-datos.html": {
+    "huella": "9f6fdd07f77fb8d41ce07b59684f86d75956f2eb1222009727ec4219769fad27",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/pt-pt/terminos.html": {
+    "huella": "23ff922951cc282e1ceabdcf436e75562ff63bda5ecace5942c0427580144103",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/pt-pt/ia.html": {
+    "huella": "153aa6fdbda8731f499d47ee3dc520b4c7bd6bc426d74d65b3f4693707facc09",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/pt-pt/borrar-datos.html": {
+    "huella": "50c017ea83010877b97b4cae10abf2673a1a3d01a6a3f69cd369acacbfe7f661",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/fr-fr/terminos.html": {
+    "huella": "f67be558100310641122b3df5333de0c4280613edd1441164d0ff201f3cafd62",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/fr-fr/ia.html": {
+    "huella": "926cc135ec92c7d1977d14cc014ac916321b96c3ac607cf1eb2469a1a7e909e5",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/fr-fr/borrar-datos.html": {
+    "huella": "d1e426a005324dd4e6b0ebabaa3aea3dc0f2906f15f7f18f5c3b80d3e57e8a40",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/de-de/terminos.html": {
+    "huella": "4d705ea2e1d0963f158753ef2ea7d62ea58404a2e52324ec323ce316ec3a17d6",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/de-de/ia.html": {
+    "huella": "808635d605f0426066e0973648ac14a8b12155e04ea27c31a54d2e643f2ddf9c",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/de-de/borrar-datos.html": {
+    "huella": "5b02391743f8e476e9f536e9604eba877a1f5e5a514ae420cbbf6a99ce0757c6",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/it-it/terminos.html": {
+    "huella": "cb173304b299bd148b8d1c0562abdb94e1699e644c8143a991cbe0a7a544ddce",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/it-it/ia.html": {
+    "huella": "f3507a306fe923b294c9567df3370dd0a18e95806b41629de6963b0cb1faca2e",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/it-it/borrar-datos.html": {
+    "huella": "e6b76ed23a7c0a79357b786fa4d992a68da6a010a55ab53ac717463b3f306552",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/nl-nl/terminos.html": {
+    "huella": "ef411e832f8f1747a5a514a1ff4c1c53a77f5fbeef4b021ff69f4c29d1d0e445",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/nl-nl/ia.html": {
+    "huella": "d1944c0e4dd0cc47576167512590fed1c6dbf04559706b32069d1cb26e41bc13",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/nl-nl/borrar-datos.html": {
+    "huella": "1d89a2843d51e6d45b52c562896bbba46aad6f896a25e26153fe25f6a3ef36d3",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ca/terminos.html": {
+    "huella": "0c573c5c68c1ba905721783591b80fd07a3a9e5ab8af63b1db8c0cbb21516719",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ca/ia.html": {
+    "huella": "fd906fe43b20df4e7413ba4dd644b1e509b6f7ac09de48b0d2dadfe66cc809dd",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ca/borrar-datos.html": {
+    "huella": "1bf0deb4e67b970f5f8f68102412c2060892605bcd99fa18db7f161d974e1036",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/eu-es/terminos.html": {
+    "huella": "d5f8cd87b17ecebe6272ae226379a37daa2fe947c13d729d3c8c59c022628d78",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/eu-es/ia.html": {
+    "huella": "cf21c6483e36b836ed790944257778bf06e8fd072d357462be4e164c751fbc05",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/eu-es/borrar-datos.html": {
+    "huella": "d5c61ef9769097b710b4108154e97c3d191ce7f2854fc4e2acb219bea6466914",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/gl-es/terminos.html": {
+    "huella": "6b9f00194aeb198d8d13ec19163e12ca0baefd1607be22f2fd458009a65e2a64",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/gl-es/ia.html": {
+    "huella": "75bee9010723621567a1d7479ae65b164b52379d247f89166dad114ffcc3f1bc",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/gl-es/borrar-datos.html": {
+    "huella": "7e4c2691b8d5392cfba8a3c3221d0670831662c2f461078b913a1bfcf4fd3c26",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/da-dk/terminos.html": {
+    "huella": "1f4daa3201a9fed47818ed252f69ed0d34bc942a533d2c24f7de55f7e6a154e3",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/da-dk/ia.html": {
+    "huella": "84ece7a84fc2d89b0b1268febd372e9ef537009a3d399d9aa2d8e14d59889f55",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/da-dk/borrar-datos.html": {
+    "huella": "6a85eae0edd63a4ba643d41c8a9a1104cae88c802c8d3a7afd0315484f0a568d",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sv-se/terminos.html": {
+    "huella": "5b7ea2b7af56ddab4bf4adeb3060a0e39d279f3bd86196bed320d6d614b42823",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sv-se/ia.html": {
+    "huella": "d6aca73b99630b603d766d3df2065f1d3f380d13c0c82077609ddfbc36758497",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sv-se/borrar-datos.html": {
+    "huella": "dcc05b9047dd4e71d41f2216e314078e567bd515663678dcfa45242deadd1928",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/no-no/terminos.html": {
+    "huella": "e5f1e4d5915c14216af6b2d2577bf897fcca3307357bcb3513b591ef0875231d",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/no-no/ia.html": {
+    "huella": "ed567bb3bc8b1cdc843749e8bd3d39b57f84af306aed17ed5bc629ac853cf925",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/no-no/borrar-datos.html": {
+    "huella": "363a83a31077e3148614fe74abc19df59d6ac24805e0e7f5c44e924ad55e03d0",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/fi-fi/terminos.html": {
+    "huella": "2cb4e52a0a411c2480ecb386aa19f7143fbde324bfc151db00d41451161efa1a",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/fi-fi/ia.html": {
+    "huella": "f046af21fad35de27ec3c726ecacaf4acdb488780f96ed59ba571b09df8aabb4",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/fi-fi/borrar-datos.html": {
+    "huella": "5e5c3fa8f0fccddd546189d7182ef32b346dbf912b25201a7992f85d019941fa",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/is-is/terminos.html": {
+    "huella": "b30ca5dd8db5154e42e5fc2f5284f697404b8a3f1f6378e0c9be6216f4d17f40",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/is-is/ia.html": {
+    "huella": "4ba8140c0c8ff5a8e0e74176631a8f6fd2a423844db58dcc5236236159e379a4",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/is-is/borrar-datos.html": {
+    "huella": "eb62f463e0c91b929b04e35b749a2e591622857ee388a54a542b6a418434b35a",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/et/terminos.html": {
+    "huella": "5f808dd55b34c34efeeb7cf503bbfa96627a826131a6cf2bfa2c649edd846360",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/et/ia.html": {
+    "huella": "e3044e1ee68924d12d452ed9d9455ca4ffb5c6635e289a0426f5bbd84a9ad72a",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/et/borrar-datos.html": {
+    "huella": "aa8451c984df0271c9e450bfa3181107a552f53110cd5711d516257ce5bd0cb8",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/lv/terminos.html": {
+    "huella": "2745752ecdc79cd92a4fe329ee0a4dc9aa6c4cbc353a755c93e30496af136528",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/lv/ia.html": {
+    "huella": "1834b75841ece76cfe70315a43a49f499c8488451dbc1de6d9997c84988ef84c",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/lv/borrar-datos.html": {
+    "huella": "5b0734adc34f82662a160fc6c0f1043f4a8696191cb7e7780940a67613435400",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/lt/terminos.html": {
+    "huella": "27b24efe0dc107c50a74c5f1ad730cb3fee4d167a8a446e332be125850ff1359",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/lt/ia.html": {
+    "huella": "10bcae5a8dcd4d2f1af5e8f3e60143f10db31e3064288b256f35fc44e1aea7e2",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/lt/borrar-datos.html": {
+    "huella": "9c5a47993209b6e23d18011f8244fd3d636b28c2e8d3d94811be0fb4d54257d3",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/pl-pl/terminos.html": {
+    "huella": "2ea33599d78ef31af0ae23785f8de8a2d5589e24b1a404bac28e054b2fb82481",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/pl-pl/ia.html": {
+    "huella": "10dbb1ec24d5952819feb13d326422caddb29fe24f6f3a99f4c71858268e63a9",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/pl-pl/borrar-datos.html": {
+    "huella": "de2f234e779f5a717815a8e07f11c526460a36d8858d7901ec661aa6740db9c5",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/cs-cz/terminos.html": {
+    "huella": "c9d05915ce792770306205ffb68578b61479cb196044fa6ccacfc026ccd43c7f",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/cs-cz/ia.html": {
+    "huella": "070457985634b900d98a93658edac4ee1288bc7e969b0f342eee5124724cee11",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/cs-cz/borrar-datos.html": {
+    "huella": "99d87c18492fd04a56174533459f8beba976a1d20ec5c09264c523a6d27166da",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sk/terminos.html": {
+    "huella": "a2b5f1791790e87032e4884ce4db25adb6e3eb9209d1d2429a9743fef54ba076",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sk/ia.html": {
+    "huella": "c93a583f71e8d91d57f1df6d31a84f504a8054fe836982455fe89f36dc4fa93c",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sk/borrar-datos.html": {
+    "huella": "b431ce8262add6c17d5619679607c363721d1bdab0cbc4ef59c7e2a20a0f85a6",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/hu-hu/terminos.html": {
+    "huella": "bc9b2fb09f58488a6740f9251953f16a254de0e79d54462a613903f3e788a25a",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/hu-hu/ia.html": {
+    "huella": "709da2ec4a7f1876ce1d5c5fddc795321296dbb55fd54a9a628b0a728f673bc8",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/hu-hu/borrar-datos.html": {
+    "huella": "14cbcb85290945f281d18a12a415c5a74a30a61c765b96db57e14c18adce63f8",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ro/terminos.html": {
+    "huella": "de19d169963acaedef21c6923dafebf90c64fc38e9a4bda8bf2d12856c59ca22",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ro/ia.html": {
+    "huella": "c9ba06ccfd31ce05a7d2ddc3d741ec93f4f468dc3c94b8c045f31a072dc03450",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ro/borrar-datos.html": {
+    "huella": "d55d479d80380fc6f97bf9d9de3e1050e81fd48cf63f97ab2e3e091347d95235",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/hr/terminos.html": {
+    "huella": "0889fa7f0783affecc08746e573e9d12ed5e2cf16c273dc2778d4681e169cec7",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/hr/ia.html": {
+    "huella": "3a92308213259f21b32b8f8c830169dd4162e4b309c19bad3bd434001aa11245",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/hr/borrar-datos.html": {
+    "huella": "6cb081406e664ab134e2c007ea3ad7ef7e72a435a58f6a52f128ba68872274f3",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sl/terminos.html": {
+    "huella": "9a0435ae9eed89f07899afe402450bd602f7761ef967a675d3898f1af0a0643f",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sl/ia.html": {
+    "huella": "c50ad3ee35b9bf0103ff66aa52c8b2dabf1ef3b944fcc9e729d7fa43cb7db7b9",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sl/borrar-datos.html": {
+    "huella": "f8cd238a9e05e6f68c8675fdefa396f7a89cdac47ff8b6116bba8f39309e9699",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sr/terminos.html": {
+    "huella": "e4c19e33be9db7cdd27949dd96c9e5009a4676d9cc15c92520271111332a3a3d",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sr/ia.html": {
+    "huella": "1aae468d1c99daf77c32e05a831a8866594b3df80677ec0c42e5f2f000a460e1",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sr/borrar-datos.html": {
+    "huella": "cf264fd3741b1b4de81ed4aa483dde03d18d9bbcd6d7dcdee965d32770bb48b7",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/mk-mk/terminos.html": {
+    "huella": "3f9b1cbac417344c4b016c47a098b1cbbd043be9e0e8f49cd63fcb1b133064b7",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/mk-mk/ia.html": {
+    "huella": "73e442caa02dc19aa7704c06803286668ccb5f1c0a3914a10277638d88949cf8",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/mk-mk/borrar-datos.html": {
+    "huella": "ef3544a2ccc4645e64c04724b9fa97806aa9dcde446950094447925656670945",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sq/terminos.html": {
+    "huella": "8a4ed256a144f1dadd50e4413554086be4a3f0688949c07a41bc71a580e5ad9b",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sq/ia.html": {
+    "huella": "9074c9fddc87f5162a057569fa9f71065c855104ab0ef2e4dd4f634066f64d31",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/sq/borrar-datos.html": {
+    "huella": "525c094f781a80b2dcff4e0da6c08226d6e97af91636a15bca2334368b9dbf29",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/bg/terminos.html": {
+    "huella": "0cb4a5193d59295f89ac95e979576e7501ac1acc32ecac3ba43121eacff424ca",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/bg/ia.html": {
+    "huella": "2322160a3159a99290405400ba7de3c6ade1865c169e06c077433bf45255ec19",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/bg/borrar-datos.html": {
+    "huella": "69922360ec5f1c90f43cbed2b6ff788c709d456a19731d6baef4548f288cfb88",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/el-gr/terminos.html": {
+    "huella": "cf0edc2a26fe67b2cb9d45864feacc007349d634177cb7a1710c55efb23b90ae",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/el-gr/ia.html": {
+    "huella": "568c140bd889e1c22758eb4f369d84352a4c86aeea7c57d48f2ca1f581018234",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/el-gr/borrar-datos.html": {
+    "huella": "6e23e2c0913dcc82c6a8221ec1073e19a121d13b976ef672eede077fee3f96a3",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/tr-tr/terminos.html": {
+    "huella": "81ac5e6c8645fbf872fd2eca9697e5c6ab6425ccb0ed6660fb6caad2dc6468f1",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/tr-tr/ia.html": {
+    "huella": "ca15628c9395a25c1c76df2630f9cf3108107f37e9bf7594f25e9637b0cc9208",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/tr-tr/borrar-datos.html": {
+    "huella": "4908d43b47b4bb034646c61a4d3d7fb2260da40e136d3c5c1d95c6200007fc4a",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/uk/terminos.html": {
+    "huella": "eab8715ba8f0c8a2df23204b7c96e4a5e6552c4a738c5daeafcf6bd67f5cc111",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/uk/ia.html": {
+    "huella": "9bb3748634d02062efce46720e461dbb393dd9f095d6ddd020b1ae781ac4293f",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/uk/borrar-datos.html": {
+    "huella": "7059f0ad02cbbddc9ef2f7d2736c9dec1061ddcdfe4d46a6faf7959db7d7d094",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/be/terminos.html": {
+    "huella": "7720191cbb01bedac3e428fc0427526315fca5bcd89c5320c6530b7d5e29c1e8",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/be/ia.html": {
+    "huella": "2dab281bd7ffaa402a1479b32e4bf0cc0abe570c4193d52e9edb7115a9bfcc59",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/be/borrar-datos.html": {
+    "huella": "d76699a43386973de40f1fa58f9fbae77e526f99a19e643c25608f9a3023c83d",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ru-ru/terminos.html": {
+    "huella": "52b5b9a3d3d668f12367ec2c7247b967a7f49cdfb35cb9b44395e3cfd32e8630",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ru-ru/ia.html": {
+    "huella": "9fb4aae2bd4a2191b282a527f77f8b71d83adad0afb88665e23c81838c88bd2a",
+    "fecha": "2026-12-13"
+  },
+  "primrose-ai/ru-ru/borrar-datos.html": {
+    "huella": "d854fc32e437af9fdafbef5fc92c025236ad799e8c19c5ba1234595312cf88e9",
+    "fecha": "2026-12-13"
   }
 }

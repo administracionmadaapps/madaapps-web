@@ -18,9 +18,13 @@
 // Cada app es una entrada de APPS (carpeta de salida, nombre y páginas). Las de
 // Primrose AI salen de res/raw de MyGarden; las de Snoozzy, de `src/legal.ts` de
 // GetUp, que es de donde las lee la propia aplicación.
+//
+// Primrose AI está traducida (condiciones de uso, uso de IA y eliminar tus datos) a los idiomas de su
+// app: las condiciones y la IA salen de `res/raw-xx` y "eliminar tus datos" de `docs/traducciones/libro.json`,
+// el libro de traducciones de la app. La protección de datos sigue solo en castellano.
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +41,7 @@ const SITIO = 'https://madaapps.es/';
 // que hay que cambiar.
 const RES = join(WEB, '..', '..', 'MyGardenAI', 'MyGarden', 'app', 'src', 'main', 'res');
 const RAW = join(RES, 'raw');
+const LIBRO = join(RES, '..', '..', '..', '..', 'docs', 'traducciones', 'libro.json');
 
 // Los textos legales de Snoozzy viven en TypeScript, en la app (la carpeta se llama GetUp: es su nombre
 // antiguo). Se leen de ahí, sin copiarlos, por el mismo motivo que los de Primrose AI.
@@ -77,6 +82,7 @@ const APPS = [
         titulo: 'Condiciones de uso',
         entradilla: 'Las condiciones que acepta quien usa la aplicación.',
         fuentes: [{ fichero: join(RAW, 'legal_terminos.txt') }],
+        traducida: 'terminos', d: 'd2',
         indice: true,
       },
       {
@@ -91,6 +97,7 @@ const APPS = [
           { fichero: join(RAW, 'legal_ia_limites.txt'), titulo: 'Límites de la información' },
         ],
         indice: true,
+        traducida: 'ia', d: 'd3',
         // Lo único de la web que puede hacerle daño a alguien si se lee por encima:
         // la toxicidad y que la app no dice qué se puede comer ni tomar.
         destacar: ['Toxicidad', 'Consumo y usos medicinales'],
@@ -104,6 +111,7 @@ const APPS = [
         // página, y lo que hay que hacer antes para no seguir pagando.
         destacar: ['Antes de borrar: cancela la suscripción', 'Desde la aplicación', 'Si ya la has desinstalado'],
         asunto: 'Eliminar mi cuenta',
+        traducida: 'borrar', d: 'd4',
       },
     ],
   },
@@ -141,6 +149,16 @@ function valorDeStrings(nombre) {
   const encontrado = xml.match(new RegExp(`<string name="${nombre}"[^>]*>([^<]*)</string>`));
   if (!encontrado) throw new Error(`Falta ${nombre} en strings.xml`);
   return encontrado[1].trim();
+}
+
+/** Un string de `values-<cod>/strings.xml` (el inglés es `values`), con los escapes de Android quitados. */
+function cadenaDe(cod, nombre) {
+  const xml = readFileSync(join(RES, cod === 'en' ? 'values' : `values-${cod}`, 'strings.xml'), 'utf8');
+  const m = xml.match(new RegExp(`<string name="${nombre}"[^>]*>([^<]*)</string>`));
+  if (!m) throw new Error(`Falta ${nombre} en values-${cod}/strings.xml`);
+  const valor = m[1].trim().replaceAll("\\'", "'").replaceAll('\\"', '"').replaceAll('&amp;', '&');
+  if (/[%\\{]/.test(valor)) throw new Error(`values-${cod}/${nombre}: lleva marcas que aquí no se sustituyen (${valor})`);
+  return valor;
 }
 
 const responsable = valorDeStrings('legal_owner');
@@ -322,7 +340,7 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, ap
   const c = idioma.chrome;
   const otras = (app?.paginas ?? [])
     .filter((p) => p.salida !== salida)
-    .map((p) => `        <li><a href="${p.salida}">${escapar(p.titulo)}</a></li>`)
+    .map((p) => `        <li><a href="${p.href ?? p.salida}"${p.hreflang ? ` hreflang="${p.hreflang}"` : ''}>${escapar(p.titulo)}</a></li>`)
     .join('\n');
   // Las páginas de una app llevan la imagen de esa app (si la tiene); las de la web, la de la web.
   const og = esDeApp ? app.og : OG_WEB;
@@ -332,7 +350,8 @@ function pagina({ ruta, raiz, marca, titulo, entradilla, cuerpo, actualizado, ap
 <meta property="og:image:height" content="${og.alto}">
 <meta property="og:image:alt" content="${escapar(og.alt ?? app.nombre)}">`
     : '';
-  const descripcion = escapar(entradilla);
+  // Sin entradilla (no todos los idiomas la tienen), la descripción para buscadores y para compartir es el título.
+  const descripcion = escapar(entradilla || `${titulo} · ${app?.nombre ?? marca}`);
   const nombre = `${escapar(titulo)} · ${marca}`;
   return `<!doctype html>
 <html lang="${idioma.html}">
@@ -388,8 +407,7 @@ ${selector
       : ''
   }
   <h1>${escapar(titulo)}</h1>
-  <p class="entradilla">${descripcion}</p>
-
+${entradilla ? `  <p class="entradilla">${descripcion}</p>\n` : ''}
   <main class="legal">
 ${cuerpo}
   </main>
@@ -425,10 +443,12 @@ ${otras}
       ? `
   (function () {
     const sel = document.querySelector('.lang select'), code = document.querySelector('.lang-code');
-    // es-419 comparte las páginas de España: si es el idioma guardado, se muestra como tal.
+    // Las variantes (es-419, en-GB, fr-CA, pt-BR…) pueden compartir página con su idioma principal:
+    // si el idioma guardado es una de ellas y lleva a esta misma página, se muestra como tal.
     try {
       const guardado = localStorage.getItem('lang');
-      if (guardado === 'es-419' && sel.value === 'es-ES') sel.value = 'es-419';
+      const o = guardado && Array.from(sel.options).find((x) => x.value === guardado);
+      if (o && o.dataset.href === sel.selectedOptions[0].dataset.href) sel.value = guardado;
     } catch (e) {}
     code.textContent = sel.selectedOptions[0].dataset.short;
     sel.addEventListener('change', () => {
@@ -528,7 +548,7 @@ function idiomaDe(id) {
   for (const k of ['actualizado', 'responsable', 'mas', 'volver', 'otros']) {
     if (!c[k]) throw new Error(`paginas-legales.json: falta ${k} en ${id}`);
   }
-  for (const k of ['nav_apps', 'nav_contact', 'legal_notice', 'pg_toc', 'sd1t', 'sd1d', 'sd2t', 'sd2d']) {
+  for (const k of ['nav_apps', 'nav_contact', 'legal_notice', 'pg_toc', 'sd1t', 'sd1d', 'sd2t', 'sd2d', 'd1t', 'd2t', 'd3t', 'd4t']) {
     if (!t[k]) throw new Error(`assets/i18n.js: falta ${k} en ${id}`);
   }
   const [lengua, region] = id.split('-');
@@ -560,6 +580,34 @@ for (const id of IDIOMAS_APP) {
 }
 for (const id of enWeb) if (!IDIOMAS_APP.includes(id)) throw new Error(`La web tiene ${id} y la app no`);
 
+// Primrose AI: cada idioma de la web se sirve con los textos de un idioma de la app (`raw-xx`). Las
+// variantes regionales comparten página con su idioma principal, como las de España y Latinoamérica.
+// La carpeta de cada una va en `legal_pr` de assets/i18n.js.
+const PRINCIPAL = { en: 'en-US', pt: 'pt-PT', fr: 'fr-FR' };
+const principalDe = (id) => (id === 'es-ES' || id === 'es-419' ? 'es-ES' : (PRINCIPAL[id.split('-')[0]] ?? id));
+const carpetaPr = (id) => (principalDe(id) === 'es-ES' ? '' : `${principalDe(id).toLowerCase()}/`);
+const fuenteDe = (id) => {
+  const lengua = id.split('-')[0];
+  return lengua === 'no' ? 'nb' : lengua; // la app llama nb al noruego bokmål
+};
+{
+  const porLengua = {};
+  for (const id of IDIOMAS_APP) (porLengua[id.split('-')[0]] ??= []).push(id);
+  for (const [lengua, ids] of Object.entries(porLengua)) {
+    const principales = new Set(ids.map(principalDe));
+    if (principales.size > 1) throw new Error(`${ids.join(', ')} comparten idioma pero no página de Primrose AI: añade ${lengua} a PRINCIPAL`);
+  }
+  for (const id of IDIOMAS_APP) {
+    if (I18N[id].legal_pr !== carpetaPr(id).replace('/', '')) throw new Error(`i18n.js: legal_pr de ${id} es "${I18N[id].legal_pr}", debería ser "${carpetaPr(id).replace('/', '')}"`);
+  }
+  // Los idiomas de Primrose AI en la app (raw-xx) y los que sirve la web tienen que ser los mismos.
+  const enApp = readdirSync(RES).filter((n) => /^raw-/.test(n)).map((n) => n.slice(4)).sort();
+  const enWebPr = [...new Set(IDIOMAS_APP.filter((id) => principalDe(id) !== 'es-ES').map(fuenteDe))].sort();
+  if (enApp.join() !== enWebPr.join()) {
+    throw new Error(`Primrose AI: la app tiene ${enApp.join(' ')} y la web ${enWebPr.join(' ')} (res/raw-xx contra assets/i18n.js)`);
+  }
+}
+
 // es-419 no tiene textos legales propios: usa los de España, igual que la app.
 const IDIOMAS_LEGALES = IDIOMAS_APP.filter((id) => id !== 'es-419');
 const carpetaDe = (id) => (id === 'es-ES' ? '' : `${id.toLowerCase()}/`);
@@ -567,7 +615,86 @@ const rutaSnoozzy = (id, salida) => `snoozzy/${carpetaDe(id)}${salida}`;
 const titularesDe = (texto) => (texto.match(/^# /gm) ?? []).length;
 
 /** Las variantes de una app: un idioma para Primrose AI (castellano), todos los de la app para Snoozzy. */
+/** Los títulos de apartado (`# `) de unos textos, en orden. */
+function titularesDeFuentes(fuentes) {
+  return fuentes.flatMap((f) =>
+    trozos(f.texto ?? readFileSync(f.fichero, 'utf8'))
+      .filter((x) => x.startsWith('# '))
+      .map((x) => x.slice(2))
+  );
+}
+
+let libro;
+/** "Eliminar tus datos" en un idioma, en el formato de res/raw, a partir del libro de traducciones de la app. */
+function borrarDatosDe(cod, clave = 'Traducción') {
+  libro ??= JSON.parse(readFileSync(LIBRO, 'utf8'));
+  const hoja = libro.hojas.find((h) => h.nombre.split(' ')[0] === (cod === 'nb' ? 'no' : cod));
+  if (!hoja) throw new Error(`libro.json: no hay hoja de ${cod}`);
+  const col = libro.cabecera.indexOf(clave);
+  const filas = hoja.filas.filter((f) => f[0].startsWith('borrar_datos:')).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (!filas.length) throw new Error(`libro.json (${cod}): sin borrar_datos`);
+  return filas
+    .map((f) => {
+      if (!f[col]?.trim()) throw new Error(`libro.json (${cod}): ${f[0]} sin traducir`);
+      return (f[1].endsWith('titulo') ? '# ' : '') + f[col].trim();
+    })
+    .join('\n\n');
+}
+
 function variantes(app) {
+  if (app.slug === 'primrose-ai') {
+    const paginasEs = app.paginas;
+    // El libro trae también el texto en castellano: si no coincide con el de la web, la traducción es de otra versión.
+    const esDelLibro = trozos(borrarDatosDe('en', 'Español'));
+    const esDeLaWeb = trozos(readFileSync(join(CONTENIDO, 'primrose-borrar-datos.txt'), 'utf8'));
+    if (esDelLibro.join('\n') !== esDeLaWeb.join('\n')) {
+      throw new Error('"Eliminar tus datos": el castellano de libro.json ya no coincide con _herramientas/contenido/primrose-borrar-datos.txt; hay que volver a traducirlo');
+    }
+    const lista = [{ idioma: ES, carpeta: '', paginas: paginasEs }];
+    for (const id of IDIOMAS_LEGALES) {
+      if (principalDe(id) !== id || id === 'es-ES') continue;
+      const idioma = idiomaDe(id);
+      const cod = fuenteDe(id);
+      const lee = (f) => readFileSync(join(RES, `raw-${cod}`, f), 'utf8');
+      const traducidas = paginasEs.filter((p) => p.traducida).map((p) => {
+        const fuentes =
+          p.traducida === 'terminos'
+            ? [{ texto: lee('legal_terminos.txt'), origen: `raw-${cod}/legal_terminos.txt` }]
+            : p.traducida === 'ia'
+              ? [
+                  { texto: lee('legal_ia.txt'), titulo: cadenaDe(cod, 'about_section_ai'), origen: `raw-${cod}/legal_ia.txt` },
+                  { texto: lee('legal_ia_limites.txt'), titulo: cadenaDe(cod, 'about_section_ai_limits'), origen: `raw-${cod}/legal_ia_limites.txt` },
+                ]
+              : [{ texto: borrarDatosDe(cod), origen: `libro.json (${cod}, borrar_datos)` }];
+        // Mismos apartados que el texto en castellano, fichero a fichero.
+        p.fuentes.forEach((orig, i) => {
+          const a = titularesDe(readFileSync(orig.fichero, 'utf8'));
+          const b = titularesDe(fuentes[i].texto);
+          if (a !== b) throw new Error(`${id} (${fuentes[i].origen}): ${b} apartados, el original tiene ${a}`);
+        });
+        // Lo que se destaca en castellano se destaca en el apartado que ocupa el mismo lugar.
+        const originales = titularesDeFuentes(p.fuentes);
+        const propios = titularesDeFuentes(fuentes);
+        const destacar = (p.destacar ?? []).map((t) => {
+          const i = originales.indexOf(t);
+          if (i < 0) throw new Error(`No hay ningún apartado "${t}" que destacar`);
+          return propios[i];
+        });
+        return {
+          ...p,
+          titulo: idioma.t[`${p.d}t`],
+          entradilla: idioma.t[`${p.d}d`] ?? '',
+          fuentes,
+          destacar,
+          asunto: p.asunto ? cadenaDe(cod, 'delete_account_title') : undefined,
+        };
+      });
+      // La protección de datos solo está en castellano: se enlaza desde el pie, no se genera.
+      const privacidad = { salida: 'privacidad.html', titulo: idioma.t.d1t, href: '../privacidad.html', hreflang: 'es', soloEnlace: true };
+      lista.push({ idioma, carpeta: carpetaPr(id), paginas: [privacidad, ...traducidas] });
+    }
+    return lista;
+  }
   if (app.slug !== 'snoozzy') return [{ idioma: ES, carpeta: '', paginas: app.paginas }];
   return IDIOMAS_LEGALES.map((id) => {
     const idioma = idiomaDe(id);
@@ -600,30 +727,29 @@ for (const app of APPS) {
   for (const { idioma, carpeta, paginas } of variantes(app)) {
     mkdirSync(join(WEB, app.slug, carpeta), { recursive: true });
     for (const p of paginas) {
+      if (p.soloEnlace) continue;
       const { html, titulos } = apartados(itemsDe(p.fuentes), p);
       const cuerpo = (p.indice ? indicePagina(titulos, idioma.toc) + '\n' : '') + html;
       const ruta = `${app.slug}/${carpeta}${p.salida}`;
       const actualizado = fechaDe(ruta, cuerpo, fechas, idioma.id);
       // Cada versión dice cuáles son las demás (y es-419 comparte la de España).
-      const alternas =
-        app.slug === 'snoozzy'
-          ? [
-              ...IDIOMAS_APP.map((id) => [id, rutaSnoozzy(id === 'es-419' ? 'es-ES' : id, p.salida)]),
-              ['x-default', rutaSnoozzy('es-ES', p.salida)],
-            ]
-          : [];
-      // Solo los idiomas en los que existe esta página (es-419 lleva a la de España). Primrose AI y el
-      // aviso legal solo están en castellano: sin selector.
-      const selector =
-        app.slug === 'snoozzy'
-          ? IDIOMAS_APP.map((id) => ({
-              id,
-              nombre: I18N[id].name,
-              short: I18N[id].short,
-              // Relativo a la carpeta de esta página: desde una carpeta de idioma se sube una.
-              href: (carpeta ? '../' : '') + carpetaDe(id === 'es-419' ? 'es-ES' : id) + p.salida,
-            }))
-          : [];
+      // Solo las páginas que existen en varios idiomas: todas las de Snoozzy y las traducidas de Primrose AI
+      // (su protección de datos y el aviso legal solo están en castellano: sin selector).
+      const enVarios = app.slug === 'snoozzy' || Boolean(p.traducida);
+      const carpetaDeApp = (id) => (app.slug === 'snoozzy' ? carpetaDe(id === 'es-419' ? 'es-ES' : id) : carpetaPr(id));
+      const alternas = enVarios
+        ? [...IDIOMAS_APP.map((id) => [id, `${app.slug}/${carpetaDeApp(id)}${p.salida}`]), ['x-default', `${app.slug}/${p.salida}`]]
+        : [];
+      // Solo los idiomas en los que existe esta página (es-419 lleva a la de España).
+      const selector = enVarios
+        ? IDIOMAS_APP.map((id) => ({
+            id,
+            nombre: I18N[id].name,
+            short: I18N[id].short,
+            // Relativo a la carpeta de esta página: desde una carpeta de idioma se sube una.
+            href: (carpeta ? '../' : '') + carpetaDeApp(id) + p.salida,
+          }))
+        : [];
       writeFileSync(
         join(WEB, ruta),
         pagina({
