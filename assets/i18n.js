@@ -749,5 +749,13 @@ window.I18N = {
   v('pt-BR', 'pt-PT', {name: 'Português (Brasil)', short: 'PT-BR', legal: 'pt-br', title_snoozzy: 'Snoozzy. Não perca nem um dia!'});
 })();
 
+/* Primrose AI (capturas y sus textos) solo existe en castellano e inglés además de en diez idiomas: catalán, euskera y
+   gallego usan las capturas y los textos en castellano; el resto de idiomas sin traducción sale en inglés. */
+(function(){
+  const claves = ['imgs', 'title_html', 'shots_label', 'shot_alt'];
+  for (let n = 1; n <= 7; n++) claves.push('c' + n + 't', 'c' + n + 'd');
+  ['ca', 'eu-ES', 'gl-ES'].forEach(id => claves.forEach(k => { window.I18N[id][k] = window.I18N['es-ES'][k]; }));
+})();
+
 /* Orden del selector: castellano primero, después el de la app. */
 window.I18N_ORDER = ['es-ES', 'es-419', 'en-US', 'en-GB', 'pt-PT', 'pt-BR', 'fr-FR', 'fr-CA', 'de-DE', 'it-IT', 'nl-NL', 'ca', 'eu-ES', 'gl-ES', 'da-DK', 'sv-SE', 'no-NO', 'fi-FI', 'is-IS', 'et', 'lv', 'lt', 'pl-PL', 'cs-CZ', 'sk', 'hu-HU', 'ro', 'hr', 'sl', 'sr', 'mk-MK', 'sq', 'bg', 'el-GR', 'tr-TR', 'uk', 'be', 'ru-RU'];
